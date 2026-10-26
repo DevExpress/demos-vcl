@@ -2,12 +2,11 @@ inherited frmMain: TfrmMain
   Caption = 'frmMain'
   ClientHeight = 862
   ClientWidth = 1111
-  ExplicitWidth = 1123
-  ExplicitHeight = 900
+  ExplicitWidth = 1133
+  ExplicitHeight = 918
   TextHeight = 13
   inherited dxRibbon1: TdxRibbon
     Width = 1111
-    Height = 124
     ApplicationButton.Visible = False
     ExplicitWidth = 1111
     inherited dxRibbon1Tab1: TdxRibbonTab
@@ -18,27 +17,16 @@ inherited frmMain: TfrmMain
     end
   end
   inherited pnlAllArea: TdxPanel
-    Top = 124
     Width = 1111
-    Height = 738
+    Height = 699
+    ExplicitTop = 130
     ExplicitWidth = 1111
-    ExplicitHeight = 707
+    ExplicitHeight = 732
     inherited plClient: TdxPanel
       Width = 902
-      Height = 738
+      Height = 699
       ExplicitWidth = 902
-      ExplicitHeight = 707
-      inherited dxRibbonBackstageView1: TdxRibbonBackstageView
-        inherited bvtExport: TdxRibbonBackstageViewTabSheet
-          inherited gbExportItems: TcxGroupBox
-            inherited gbExportPane: TcxGroupBox
-              inherited bvgcExport: TdxRibbonBackstageViewGalleryControl
-                ExplicitWidth = 299
-              end
-            end
-          end
-        end
-      end
+      ExplicitHeight = 732
       object pnNavBarControlSite: TcxGroupBox
         Left = 0
         Top = 0
@@ -47,18 +35,17 @@ inherited frmMain: TfrmMain
         Style.BorderStyle = ebsNone
         Style.Edges = []
         TabOrder = 0
-        ExplicitWidth = 898
-        ExplicitHeight = 706
-        Height = 738
+        ExplicitHeight = 732
+        Height = 699
         Width = 902
       end
     end
     inherited NavBarSite: TPanel
-      Height = 738
-      ExplicitHeight = 706
+      Height = 699
+      ExplicitHeight = 732
       inherited NavBar: TdxNavBar
-        Height = 738
-        ExplicitHeight = 706
+        Height = 699
+        ExplicitHeight = 732
         object NavBarGroup1: TdxNavBarGroup [0]
           Caption = 'Highlighted Features'
           SelectedLinkIndex = -1
@@ -165,48 +152,36 @@ inherited frmMain: TfrmMain
     inherited barPrintAndExport: TdxBar
       DockedDockControl = nil
       DockedDockingStyle = dsNone
-      DockedLeft = 0
-      FloatClientWidth = 88
-      FloatClientHeight = 179
-      Visible = False
-    end
-    inherited barQuickAccess: TdxBar
-      Visible = False
+      FloatClientWidth = 122
+      FloatClientHeight = 265
     end
     inherited barInfo: TdxBar
       DockedDockControl = nil
       DockedDockingStyle = dsNone
-      DockedLeft = 214
-      FloatClientHeight = 24
-      Visible = False
+      FloatClientHeight = 32
     end
     inherited barOptions: TdxBar
       DockedDockControl = nil
       DockedDockingStyle = dsNone
-      DockedLeft = 0
-      FloatClientWidth = 110
-      Visible = False
+      FloatClientWidth = 157
+      FloatClientHeight = 78
     end
     inherited barAppearance: TdxBar
       DockedDockControl = nil
       DockedDockingStyle = dsNone
-      FloatClientHeight = 24
-      Visible = False
+      FloatClientHeight = 32
     end
     inherited barView: TdxBar
       DockedDockControl = nil
       DockedDockingStyle = dsNone
-      DockedLeft = 304
-      FloatClientWidth = 121
-      FloatClientHeight = 188
-      Visible = False
+      FloatClientWidth = 173
+      FloatClientHeight = 274
     end
     inherited barNavigation: TdxBar
       DockedDockControl = nil
       DockedDockingStyle = dsNone
-      FloatClientWidth = 82
-      FloatClientHeight = 53
-      Visible = False
+      FloatClientWidth = 116
+      FloatClientHeight = 72
     end
     inherited biExportToHTML: TdxBarLargeButton
       ImageIndex = 103
