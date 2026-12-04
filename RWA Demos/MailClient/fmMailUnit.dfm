@@ -60,11 +60,6 @@ object fmMail: TfmMail
         Bevel = dxpbRaised
         MinWidth = 144
         Width = 144
-      end
-      item
-        PanelStyleClassName = 'TdxStatusBarTextPanelStyle'
-        MinWidth = 0
-        Width = 0
       end>
     Ribbon = Ribbon
     Font.Charset = DEFAULT_CHARSET

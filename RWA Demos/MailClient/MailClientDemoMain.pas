@@ -22,7 +22,7 @@ uses
   dxDockControl, dxDockPanel, MailClientDateNavigator, dxBarBuiltInMenu, dxLayoutcxEditAdapters, dxPSCore, dxPSPrVw,
   cxSpinEdit, MainClientDemoPrinting, cxImageList, dxUIAdorners, dxOfficeSearchBox, cxBarEditItem,
   cxLocalization, dxShellDialogs, dxScrollbarAnnotations, System.Actions,
-  cxFontNameComboBox, dxFramedControl, dxPanel, dxCoreGraphics, dxColorEditor, System.ImageList;
+  cxFontNameComboBox, dxFramedControl, dxPanel, dxCoreGraphics, System.ImageList;
 
 type
   TfmMailClientDemoMain = class(TdxRibbonForm, IdxLocalizerListener, IcxLookAndFeelNotificationListener)
@@ -334,14 +334,14 @@ begin
   lblProducts.Style.TextColor := RootLookAndFeel.Painter.DefaultHyperlinkTextColor;
   lblSupportCenter.Style.TextColor := RootLookAndFeel.Painter.DefaultHyperlinkTextColor;
 
-  DM.stCompleted.TextColor            := TdxSkinColorDataHelper.GetDisplayColor(TdxColorData.Create(TdxNamedColorKind.Success));
-  DM.stWaitingHighPriority.TextColor  := TdxSkinColorDataHelper.GetDisplayColor(TdxColorData.Create(TdxNamedColorKind.Warning));
-  DM.stWaiting.TextColor              := TdxSkinColorDataHelper.GetDisplayColor(TdxColorData.Create(TdxNamedColorKind.Warning));
-  DM.stDeferredHighPriority.TextColor := TdxSkinColorDataHelper.GetDisplayColor(TdxColorData.Create(TdxNamedColorKind.Hyperlink));
-  DM.stDeferred.TextColor             := TdxSkinColorDataHelper.GetDisplayColor(TdxColorData.Create(TdxNamedColorKind.Hyperlink));
-  DM.stDateOutHighPriority.TextColor  := TdxSkinColorDataHelper.GetDisplayColor(TdxColorData.Create(TdxNamedColorKind.Danger));
-  DM.stDateOut.TextColor              := TdxSkinColorDataHelper.GetDisplayColor(TdxColorData.Create(TdxNamedColorKind.Danger));
-  DM.stUnreadStyle.TextColor          := TdxSkinColorDataHelper.GetDisplayColor(TdxColorData.Create(TdxNamedColorKind.Default));
+  DM.stCompleted.TextColor            := TdxColorData.Create(TdxNamedColorKind.Success).GetDisplayColor;
+  DM.stWaitingHighPriority.TextColor  := TdxColorData.Create(TdxNamedColorKind.Warning).GetDisplayColor;
+  DM.stWaiting.TextColor              := TdxColorData.Create(TdxNamedColorKind.Warning).GetDisplayColor;
+  DM.stDeferredHighPriority.TextColor := TdxColorData.Create(TdxNamedColorKind.Hyperlink).GetDisplayColor;
+  DM.stDeferred.TextColor             := TdxColorData.Create(TdxNamedColorKind.Hyperlink).GetDisplayColor;
+  DM.stDateOutHighPriority.TextColor  := TdxColorData.Create(TdxNamedColorKind.Danger).GetDisplayColor;
+  DM.stDateOut.TextColor              := TdxColorData.Create(TdxNamedColorKind.Danger).GetDisplayColor;
+  DM.stUnreadStyle.TextColor          := TdxColorData.Create(TdxNamedColorKind.Default).GetDisplayColor;
 end;
 
 procedure TfmMailClientDemoMain.SkinSelectorSkinChanged(Sender: TObject; const AArgs: TdxRibbonSkinSelectorSkinChangedArgs);

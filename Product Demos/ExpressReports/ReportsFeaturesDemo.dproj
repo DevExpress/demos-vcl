@@ -67,7 +67,7 @@
 		<DCC_DcuOutput>.\$(Platform)\$(Config)</DCC_DcuOutput>
 		<FeatureFilesAdded>SQLite</FeatureFilesAdded>
 		<PostBuildEvent><![CDATA[copy /Y "$(BDS)\Redist\win32\WebView2Loader.dll" $(OUTPUTDIR)
-$(PostBuildEvent)]]></PostBuildEvent>  <VerInfo_Release>6</VerInfo_Release>
+$(PostBuildEvent)]]></PostBuildEvent>  <VerInfo_Release>7</VerInfo_Release>
   </PropertyGroup>
 	<PropertyGroup Condition="'$(Base_Win32)'!=''">
 		<DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>

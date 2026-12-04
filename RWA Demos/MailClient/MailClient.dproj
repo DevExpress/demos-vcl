@@ -58,7 +58,7 @@
 		<VerInfo_MinorVer>1</VerInfo_MinorVer>
 		<AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
 		<AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
-		<AppEnableHighDPI>true</AppEnableHighDPI>  <VerInfo_Release>6</VerInfo_Release>
+		<AppEnableHighDPI>true</AppEnableHighDPI>  <VerInfo_Release>7</VerInfo_Release>
   </PropertyGroup>
 	<PropertyGroup Condition="'$(Base_Win32)'!=''">
 		<DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
