@@ -89,7 +89,6 @@ inherited frmVertGridCustomDraw: TfrmVertGridCustomDraw
         Version = 1
       end
       object fldCyl: TcxDBEditorRow
-        Properties.Caption = 'Cylinders'
         Properties.EditPropertiesClassName = 'TcxSpinEditProperties'
         Properties.DataBinding.FieldName = 'Cylinders'
         ID = 7
@@ -398,7 +397,7 @@ inherited frmVertGridCustomDraw: TfrmVertGridCustomDraw
       Visible = True
       SizeOptions.Width = 220
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liContent: TdxLayoutItem
       Parent = lgContent
       AlignHorz = ahClient
       AlignVert = avClient
@@ -406,7 +405,6 @@ inherited frmVertGridCustomDraw: TfrmVertGridCustomDraw
       Control = DBVerticalGrid
       ControlOptions.OriginalHeight = 591
       ControlOptions.OriginalWidth = 150
-      ControlOptions.ShowBorder = False
       Index = 0
     end
     object dxLayoutItem2: TdxLayoutItem
@@ -417,12 +415,6 @@ inherited frmVertGridCustomDraw: TfrmVertGridCustomDraw
       ControlOptions.OriginalWidth = 167
       ControlOptions.ShowBorder = False
       Index = 0
-    end
-  end
-  inherited dxFrameLayoutLookAndFeelList: TdxLayoutLookAndFeelList
-    inherited dxLayoutBoldItemCaption: TdxLayoutCxLookAndFeel
-      ItemOptions.CaptionOptions.Font.Height = -39
-      PixelsPerInch = 144
     end
   end
   object cxEditRepository1: TcxEditRepository

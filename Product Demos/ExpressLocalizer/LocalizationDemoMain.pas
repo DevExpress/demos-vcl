@@ -5,10 +5,8 @@ unit LocalizationDemoMain;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.Menus, cxCalendar,
+  System.UITypes, System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants,
+  System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.Menus, cxCalendar,
   Vcl.StdCtrls, cxLocalization, cxClasses, cxControls, cxContainer, cxEdit, cxTextEdit, cxMaskEdit, cxDropDownEdit,
   cxGraphics, Vcl.ComCtrls, cxCustomData, cxFilter, cxData, Data.DB, cxLookAndFeelPainters, cxLookAndFeels, cxMemo, cxDBEdit,
   cxCurrencyEdit, cxLabel, cxNavigator, cxDBNavigator, cxFilterControl, cxButtons, Vcl.ExtCtrls, dxCore, cxBlobEdit,
@@ -359,7 +357,7 @@ begin
   Cursor := crHourGlass;
   try
     Application.ProcessMessages;
-    cxLocalizer1.SaveToFile(cxLocalizer1.FileName {$IFDEF DELPHI12}, False{$ENDIF});
+    cxLocalizer1.SaveToFile(cxLocalizer1.FileName, False);
   finally
     Cursor := crDefault;
   end;

@@ -5,11 +5,9 @@ unit Main;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
-  Vcl.Dialogs, dxDemoBaseMainForm, cxGraphics, cxControls, cxLookAndFeels,
+  System.UITypes, System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils,
+  System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
+  dxDemoBaseMainForm, cxGraphics, cxControls, cxLookAndFeels,
   cxLookAndFeelPainters, dxRibbonSkins, cxContainer, cxEdit, dxPSGlbl, dxPSUtl,
   dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
   dxPSFillPatterns, dxPSEdgePatterns, dxPSPDFExportCore, dxPSPDFExport,
@@ -66,7 +64,7 @@ implementation
 {$R *.dfm}
 
 uses
-  FrameIDs, dxFrames, maindata, dxThemeManager,
+  FrameIDs, dxFrames, MainData, dxThemeManager,
   uStrsConst, dxOffice11, cxVerticalGridDemoUtils;
 
 type

@@ -5,13 +5,10 @@ unit dxCustomSpreadSheetBaseFormUnit;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
-  Vcl.Dialogs, dxSpreadSheetCore, dxSpreadSheetClasses,
-  dxSpreadSheetTypes, dxSpreadSheet, cxGraphics, cxControls, cxLookAndFeels,
-  cxLookAndFeelPainters, dxLayoutContainer, dxLayoutControl, cxClasses;
+  System.UITypes, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants,
+  System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
+  dxSpreadSheetCore, dxSpreadSheetClasses, dxSpreadSheetTypes, dxSpreadSheet, cxGraphics,
+  cxControls, cxLookAndFeels, cxLookAndFeelPainters, dxLayoutContainer, dxLayoutControl, cxClasses;
 
 var
   DemoFolder: string;

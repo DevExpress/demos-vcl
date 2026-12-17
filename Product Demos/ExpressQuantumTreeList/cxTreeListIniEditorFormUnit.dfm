@@ -62,7 +62,7 @@ inherited frmIniEditor: TfrmIniEditor
       ShowBorder = False
       Index = 0
     end
-    inherited dxLayoutItem1: TdxLayoutItem
+    inherited liTreeList: TdxLayoutItem
       Index = 1
     end
     object dxLayoutItem2: TdxLayoutItem
@@ -72,7 +72,6 @@ inherited frmIniEditor: TfrmIniEditor
       Control = btnLoad
       ControlOptions.OriginalHeight = 25
       ControlOptions.OriginalWidth = 75
-      ControlOptions.ShowBorder = False
       Index = 0
     end
     object dxLayoutItem3: TdxLayoutItem

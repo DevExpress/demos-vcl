@@ -5,10 +5,8 @@ interface
 {$I cxVer.Inc}
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  Winapi.Windows, System.Classes, Vcl.Forms, Vcl.Graphics, dxBar, dxRibbonGallery, cxGraphics, dxRibbon, dxColorDialog, dxGDIPlusClasses,
+  System.UITypes, Winapi.Windows, System.Classes, Vcl.Forms, Vcl.Graphics, dxBar, dxRibbonGallery,
+  cxGraphics, dxRibbon, dxColorDialog, dxGDIPlusClasses,
   cxGeometry, System.Contnrs;
 
 const

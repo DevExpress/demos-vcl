@@ -21,19 +21,6 @@ inherited frmMain: TfrmMain
       Width = 716
       ExplicitLeft = 241
       ExplicitWidth = 716
-      object pnTreeListSite: TcxGroupBox
-        Left = 0
-        Top = 0
-        Align = alClient
-        PanelStyle.Active = True
-        Style.BorderStyle = ebsNone
-        Style.Edges = []
-        TabOrder = 0
-        ExplicitWidth = 712
-        ExplicitHeight = 435
-        Height = 436
-        Width = 716
-      end
     end
     inherited NavBarSite: TPanel
       Width = 241

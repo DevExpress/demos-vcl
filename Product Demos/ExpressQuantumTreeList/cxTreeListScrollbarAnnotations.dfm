@@ -343,7 +343,7 @@ inherited frmScrollbarAnnotations: TfrmScrollbarAnnotations
     end
     inherited dxLayoutAutoCreatedGroup1: TdxLayoutAutoCreatedGroup [7]
     end
-    object dxLayoutItem2: TdxLayoutItem
+    object liTools: TdxLayoutItem
       Parent = lgTools
       AlignVert = avClient
       Control = frScrollbarAnnotationControlPanel1

@@ -240,15 +240,10 @@ inherited frmMain: TfrmMain
         end
       end
       object pnSpreadSheetSite: TPanel
-        AlignWithMargins = True
         Left = 8
         Top = 8
         Width = 824
         Height = 455
-        Margins.Left = 8
-        Margins.Top = 8
-        Margins.Right = 8
-        Margins.Bottom = 8
         Align = alClient
         BevelOuter = bvNone
         TabOrder = 0

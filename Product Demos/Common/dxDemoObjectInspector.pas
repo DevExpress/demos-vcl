@@ -4,11 +4,9 @@ unit dxDemoObjectInspector;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
-  Vcl.Dialogs, cxOI, cxVGrid, cxLookAndFeels, cxControls, cxContainer, cxEdit,
+  System.UITypes, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants,
+  System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
+  cxOI, cxVGrid, cxLookAndFeels, cxControls, cxContainer, cxEdit,
   cxTextEdit, cxHyperLinkEdit, Vcl.StdCtrls, Vcl.ExtCtrls, dxForms, cxGeometry, cxGraphics, cxLookAndFeelPainters,
   dxFormattedLabel;
 

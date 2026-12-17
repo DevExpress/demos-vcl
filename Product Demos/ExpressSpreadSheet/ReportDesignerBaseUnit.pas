@@ -5,11 +5,9 @@ unit ReportDesignerBaseUnit;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
-  Vcl.Dialogs, dxSpreadSheetCustomFormUnit, cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters,
+  System.UITypes, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants,
+  System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
+  dxSpreadSheetCustomFormUnit, cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters,
   dxSpreadSheetReportDesignerActions, cxContainer, cxEdit, Vcl.Menus, dxLayoutControlAdapters, dxLayoutcxEditAdapters,
   dxSpreadSheetCore, dxSpreadSheetReportDesigner, dxLayoutContainer, cxClasses, Vcl.StdCtrls, cxButtons, cxMemo, cxTextEdit,
   cxMaskEdit, cxDropDownEdit, Vcl.ExtCtrls, dxLayoutControl, Data.DB, cxCustomData, dxmdaset, ReportPreviewFormUnit, System.Types,
@@ -17,7 +15,7 @@ uses
   dxSpreadSheetConditionalFormatting, dxSpreadSheetConditionalFormattingRules, dxSpreadSheetClasses,
   dxSpreadSheetContainers, dxSpreadSheetFormulas, dxSpreadSheetHyperlinks, dxSpreadSheetFunctions, dxSpreadSheetStyles,
   dxSpreadSheetGraphics, dxSpreadSheetPrinting, dxSpreadSheetTypes, dxSpreadSheetUtils, dxSpreadSheetFormulaBar, 
-  cxSplitter;
+  cxSplitter, dxSpreadSheetCoreFormulas, dxSpreadSheetFormattedTextUtils, dxBarBuiltInMenu;
 
 type
   TdxSpreadSheetReportBaseForm = class(TdxSpreadSheetDemoCustomForm)

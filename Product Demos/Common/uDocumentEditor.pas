@@ -5,10 +5,7 @@ unit uDocumentEditor;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  Vcl.Forms, System.Generics.Defaults, System.Generics.Collections,
+  System.UITypes, Vcl.Forms, System.Generics.Defaults, System.Generics.Collections,
   dxRibbon, dxRibbonForm, dxCloudStorage, System.Classes, cxControls, cxClasses, cxLookAndFeels, dxMessageDialog;
 
 type

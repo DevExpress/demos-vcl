@@ -6,42 +6,26 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
-  Vcl.Dialogs, Vcl.StdCtrls, Vcl.Menus, cxGraphics, dxServerModeData, dxMessageDialog,
-{$IFDEF DELPHI11}
-  Data.DBXCommon,
-{$ENDIF}
+  Vcl.Dialogs, Vcl.StdCtrls, Vcl.Menus, cxGraphics, dxServerModeData, dxMessageDialog, Data.DBXCommon,
 {$IFNDEF NOMSSQL}
   Data.DBXMSSQL,
 {$ENDIF}
-  Data.Win.ADODB,
-  Data.DB, Vcl.ComCtrls, Data.FMTBcd, Data.SqlExpr, Vcl.ExtCtrls, cxControls, cxLookAndFeels,
-  cxLookAndFeelPainters, cxContainer, cxEdit, cxMemo, cxProgressBar, cxMaskEdit,
-  cxSpinEdit, cxButtons, cxGroupBox, cxRadioGroup, cxTextEdit, cxLabel,
-  cxGridCardView, cxStyles, cxGridTableView, cxClasses,
-{$IFDEF DELPHI19}
   FireDAC.Stan.Intf, FireDAC.Stan.Option,
   FireDAC.Stan.Error, FireDAC.UI.Intf, FireDAC.Phys.Intf, FireDAC.Stan.Def,
   FireDAC.Stan.Pool, FireDAC.Stan.Async, FireDAC.Phys, FireDAC.DApt,
-  FireDAC.Comp.Client, FireDAC.VCLUI.Wait, FireDAC.Comp.UI {$IFNDEF NOMSSQL},FireDAC.Phys.MSSQL{$ENDIF};
-{$ELSE}
-  uADStanIntf, uADStanOption, uADStanError,
-  uADGUIxIntf, uADPhysIntf, uADStanDef, uADStanPool, uADStanAsync,
-  uADPhysManager, uADGUIxFormsWait, uADStanParam, uADDatSManager, uADDAptIntf,
-  uADDAptManager, uADCompDataSet, uADCompClient,
-  uADPhysODBCBase, uADPhysMSSQL, uADCompGUIx;
-{$ENDIF}
+  FireDAC.Comp.Client, FireDAC.VCLUI.Wait, FireDAC.Comp.UI {$IFNDEF NOMSSQL},FireDAC.Phys.MSSQL{$ENDIF},
+  Data.Win.ADODB,
+  Data.DB, Vcl.ComCtrls, Data.FMTBcd, Data.SqlExpr, Vcl.ExtCtrls, cxControls, cxLookAndFeels, dxForms,
+  cxLookAndFeelPainters, cxContainer, cxEdit, cxMemo, cxProgressBar, cxMaskEdit,
+  cxSpinEdit, cxButtons, cxGroupBox, cxRadioGroup, cxTextEdit, cxLabel,
+  cxGridCardView, cxStyles, cxGridTableView, cxClasses, dxLayoutcxEditAdapters, dxLayoutControlAdapters,
+  dxLayoutContainer, dxLayoutControl;
 
 type
   TdxCustomConnectionHelper = class;
   TdxProgressBarPositionEvent = procedure (Sender: TObject; const AValue: Double) of object;
 
-  TServerModeQueryConnectionForm = class(TForm)
-    Panel1: TPanel;
-    lbSQLServer: TcxLabel;
-    lbDatabase: TcxLabel;
-    lbLoginName: TcxLabel;
-    lbPassword: TcxLabel;
-    lbRecordCount: TcxLabel;
+  TServerModeQueryConnectionForm = class(TdxForm)
     edSQLServer: TcxTextEdit;
     rgConnectUsing: TcxRadioGroup;
     edLoginName: TcxTextEdit;
@@ -51,14 +35,32 @@ type
     seCount: TcxSpinEdit;
     ProgressBar: TcxProgressBar;
     cxMemo1: TcxMemo;
-    lbOrdersTableName: TcxLabel;
     edDatabase: TcxTextEdit;
     edOrdersTableName: TcxTextEdit;
     btTestConnection: TcxButton;
-    lbCurrentCount: TcxLabel;
     rgConnectionObject: TcxRadioGroup;
-    lbCustomersTableName: TcxLabel;
     edCustomersTableName: TcxTextEdit;
+    dxLayoutControl1Group_Root: TdxLayoutGroup;
+    dxLayoutControl1: TdxLayoutControl;
+    dxLayoutGroup1: TdxLayoutGroup;
+    dxLayoutItem1: TdxLayoutItem;
+    dxLayoutGroup2: TdxLayoutGroup;
+    dxLayoutGroup3: TdxLayoutGroup;
+    dxLayoutItem2: TdxLayoutItem;
+    dxLayoutItem3: TdxLayoutItem;
+    dxLayoutItem4: TdxLayoutItem;
+    dxLayoutItem5: TdxLayoutItem;
+    dxLayoutItem6: TdxLayoutItem;
+    dxLayoutItem7: TdxLayoutItem;
+    dxLayoutItem8: TdxLayoutItem;
+    dxLayoutItem9: TdxLayoutItem;
+    dxLayoutGroup4: TdxLayoutGroup;
+    lbCurrentCount: TdxLayoutLabeledItem;
+    dxLayoutItem10: TdxLayoutItem;
+    dxLayoutItem11: TdxLayoutItem;
+    dxLayoutItem12: TdxLayoutItem;
+    dxLayoutItem13: TdxLayoutItem;
+    dxLayoutItem14: TdxLayoutItem;
     procedure btAddRecordsAndStartDemoClick(Sender: TObject);
     procedure btStartDemoClick(Sender: TObject);
     procedure btTestConnectionClick(Sender: TObject);
@@ -149,11 +151,7 @@ type
 
   TdxDBXConnectionHelper = class(TdxCustomConnectionHelper)
   private
-  {$IFDEF DELPHI11}
     FTrans: TDBXTransaction;
-  {$ELSE}
-    FTrans: TTransactionDesc;
-  {$ENDIF}
   protected
     function GetClassConnection: TConnectionClass; override;
     function GetConnection: TSQLConnection; reintroduce;
@@ -174,17 +172,9 @@ type
 
   TdxFireDACConnectionHelper = class(TdxCustomConnectionHelper)
   protected
-  {$IFDEF DELPHI19}
     FGUIxWaitCursor: TFDGUIxWaitCursor;
-  {$ELSE}
-    FGUIxWaitCursor: TADGUIxWaitCursor;
-  {$ENDIF}
     function GetClassConnection: TConnectionClass; override;
-  {$IFDEF DELPHI19}
     function GetConnection: TFDConnection; reintroduce;
-  {$ELSE}
-    function GetConnection: TADConnection; reintroduce;
-  {$ENDIF}
     function GetServerModeDataSourceClass: TdxServerModeCustomDataSourceClass; override;
     procedure ExecSQL(const ASQL: string); override;
     function OpenSQL(const ASQL: string): TDataSet; override;
@@ -198,11 +188,7 @@ type
     procedure Connect(const AHostName, ADatabaseName, AUserName, APassword: string;
       OSAuthentication: Boolean); override;
 
-  {$IFDEF DELPHI19}
     property Connection: TFDConnection read GetConnection;
-  {$ELSE}
-    property Connection: TADConnection read GetConnection;
-  {$ENDIF}
   end;
 
 function GetServerModeDataSource(AOwnerDataSource: TComponent; out ADataSource: TdxServerModeQueryDataSource): Boolean;
@@ -352,6 +338,7 @@ end;
 procedure TServerModeQueryConnectionForm.FormShow(Sender: TObject);
 begin
   cxMemo1.Properties.WordWrap := True; 
+  dxLayoutControl1.ApplyBestFit;
 end;
 
 procedure TServerModeQueryConnectionForm.StartDemo;
@@ -852,29 +839,17 @@ end;
 
 procedure TdxDBXConnectionHelper.BeginTransaction;
 begin
-{$IFDEF DELPHI11}
   FTrans := Connection.BeginTransaction;
-{$ELSE}
-  Connection.StartTransaction(FTrans);
-{$ENDIF}
 end;
 
 procedure TdxDBXConnectionHelper.CommitTransaction;
 begin
-{$IFDEF DELPHI11}
   Connection.CommitFreeAndNil(FTrans);
-{$ELSE}
-  Connection.Commit(FTrans);
-{$ENDIF}
 end;
 
 procedure TdxDBXConnectionHelper.RollbackTransaction;
 begin
-{$IFDEF DELPHI11}
   Connection.RollbackFreeAndNil(FTrans);
-{$ELSE}
-  Connection.Rollback(FTrans);
-{$ENDIF}
 end;
 
 procedure TdxDBXConnectionHelper.Connect(const AHostName, ADatabaseName, AUserName, APassword: string;
@@ -909,15 +884,10 @@ begin
     SetParams('OS Authentication', 'True')
   else
     SetParams('OS Authentication', 'False');
-  {$IFDEF DELPHI8}
-    Connection.LibraryName := 'dbxmss.dll';
-    Connection.VendorLib := 'sqlncli10.dll';
-    if Connection.Params.Values['MetaDataPackageLoader'] = '' then
-      Connection.Params.Values['MetaDataPackageLoader'] := 'TDBXMsSqlMetaDataCommandFactory';
-  {$ELSE}
-    Connection.LibraryName := 'dbexpmss.dll';
-    Connection.VendorLib := 'oledb';
-  {$ENDIF}
+  Connection.LibraryName := 'dbxmss.dll';
+  Connection.VendorLib := 'sqlncli10.dll';
+  if Connection.Params.Values['MetaDataPackageLoader'] = '' then
+    Connection.Params.Values['MetaDataPackageLoader'] := 'TDBXMsSqlMetaDataCommandFactory';
   try
     Connection.Connected := True;
   except
@@ -934,11 +904,7 @@ end;
 constructor TdxFireDACConnectionHelper.Create;
 begin
   inherited Create;
-{$IFDEF DELPHI19}
   FGUIxWaitCursor := TFDGUIxWaitCursor.Create(nil);
-{$ELSE}
-  FGUIxWaitCursor := TADGUIxWaitCursor.Create(nil);
-{$ENDIF}
 end;
 
 destructor TdxFireDACConnectionHelper.Destroy;
@@ -978,17 +944,9 @@ end;
 
 procedure TdxFireDACConnectionHelper.ExecSQL(const ASQL: string);
 var
-{$IFDEF DELPHI19}
   AQuery: TFDQuery;
-{$ELSE}
-  AQuery: TADQuery;
-{$ENDIF}
 begin
-{$IFDEF DELPHI19}
   AQuery := TFDQuery.Create(nil);
-{$ELSE}
-  AQuery := TADQuery.Create(nil);
-{$ENDIF}
   try
     AQuery.Connection := Connection;
     AQuery.ExecSQL(ASQL);
@@ -999,31 +957,19 @@ end;
 
 function TdxFireDACConnectionHelper.GetClassConnection: TConnectionClass;
 begin
-{$IFDEF DELPHI19}
   Result := TFDConnection;
-{$ELSE}
-  Result := TADConnection;
-{$ENDIF}
 end;
 
-{$IFDEF DELPHI19}
 function TdxFireDACConnectionHelper.GetConnection: TFDConnection;
 begin
   Result := TFDConnection(inherited GetConnection);
 end;
-{$ELSE}
-function TdxFireDACConnectionHelper.GetConnection: TADConnection;
-begin
-  Result := TADConnection(inherited GetConnection);
-end;
-{$ENDIF}
 
 function TdxFireDACConnectionHelper.GetServerModeDataSourceClass: TdxServerModeCustomDataSourceClass;
 begin
   Result := TdxServerModeFireDACQueryDataSource;
 end;
 
-{$IFDEF DELPHI19}
 function TdxFireDACConnectionHelper.OpenSQL(const ASQL: string): TDataSet;
 var
   AQuery: TFDQuery;
@@ -1033,17 +979,6 @@ begin
   Result := AQuery;
   AQuery.Open(ASQL);
 end;
-{$ELSE}
-function TdxFireDACConnectionHelper.OpenSQL(const ASQL: string): TDataSet;
-var
-  AQuery: TADQuery;
-begin
-  AQuery := TADQuery.Create(nil);
-  AQuery.Connection := Connection;
-  Result := AQuery;
-  AQuery.Open(ASQL);
-end;
-{$ENDIF}
 
 procedure TdxFireDACConnectionHelper.RollbackTransaction;
 begin

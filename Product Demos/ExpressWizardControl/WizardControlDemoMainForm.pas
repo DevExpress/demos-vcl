@@ -5,19 +5,16 @@ unit WizardControlDemoMainForm;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  dxSkinsForm,
-  System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
-  Vcl.Dialogs, cxControls, cxGraphics, cxLookAndFeelPainters, cxLookAndFeels,
+  System.UITypes, dxSkinsForm, System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils,
+  System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
+  cxControls, cxGraphics, cxLookAndFeelPainters, cxLookAndFeels,
   dxCustomWizardControl, dxWizardControl, dxWizardControlForm, Vcl.StdCtrls,
   cxContainer, cxEdit, cxGroupBox, cxRadioGroup, cxCheckBox, cxTextEdit, dxMessageDialog,
   cxMemo, cxLabel, Vcl.ComCtrls, Winapi.ShlObj, cxShellCommon, cxTreeView, cxShellTreeView,
   cxProgressBar, Vcl.ExtCtrls, dxImageSlider, cxGeometry, dxGDIPlusClasses, cxImage,
   cxClasses, Winapi.ShellAPI, cxCheckGroup, cxListView, cxCheckListBox,
   dxBreadcrumbEdit, dxShellBreadcrumbEdit, dxBevel, dxLayoutcxEditAdapters,
-  dxLayoutContainer, dxLayoutLookAndFeels, dxLayoutControl,
+  dxLayoutContainer, dxLayoutControl,
   dxLayoutControlAdapters, cxCustomListBox;
 
 type
@@ -38,7 +35,6 @@ type
     icWatermark: TcxImageCollection;
     icWatermarkItem: TcxImageCollectionItem;
     isFeatures: TdxImageSlider;
-    LookAndFeelController: TcxLookAndFeelController;
     mmEULA: TcxMemo;
     pbInstallationProgress: TcxProgressBar;
     rbModify: TcxRadioButton;
@@ -61,8 +57,6 @@ type
     lcEULAPage: TdxLayoutControl;
     lcEULAPageItem1: TdxLayoutItem;
     lcEULAPageItem2: TdxLayoutItem;
-    dxLayoutLookAndFeelList: TdxLayoutLookAndFeelList;
-    dxLayoutStandardLookAndFeel: TdxLayoutStandardLookAndFeel;
     lcActionPageGroup_Root: TdxLayoutGroup;
     lcActionPage: TdxLayoutControl;
     lcSelectionPageGroup_Root: TdxLayoutGroup;
@@ -111,7 +105,6 @@ type
     lbDemoDescription: TcxLabel;
     lcWelcomePageItem3: TdxLayoutItem;
     lbProcessNext: TcxLabel;
-    dxLayoutCxLookAndFeel: TdxLayoutCxLookAndFeel;
     lgFinishPage: TdxLayoutGroup;
     procedure cbAcceptEULAClick(Sender: TObject);
     procedure clbPlatformsClickCheck(Sender: TObject; AIndex: Integer; APrevState, ANewState: TcxCheckBoxState);
@@ -181,10 +174,6 @@ type
 
 function GetFormIcon(AForm: TForm): TcxBitmap32;
 var
-{$IFNDEF DELPHI9}
-  ABitmapInfo: tagBITMAP;
-  AIconInfo: TIconInfo;
-{$ENDIF}
   AIcon: TIcon;
   AIconSize: TSize;
 begin
@@ -192,16 +181,6 @@ begin
   try
     AIcon.Handle := AForm.Perform(WM_GETICON, ICON_SMALL2, 0);
     AIconSize := cxSize(AIcon.Width, AIcon.Height);
-  {$IFNDEF DELPHI9}
-    if GetIconInfo(AIcon.Handle, AIconInfo) then
-    try
-      if GetObject(AIconInfo.hbmColor, SizeOf(ABitmapInfo), @ABitmapInfo) <> 0 then
-        AIconSize := cxSize(ABitmapInfo.bmWidth, ABitmapInfo.bmHeight)
-    finally
-      DeleteObject(AIconInfo.hbmMask);
-      DeleteObject(AIconInfo.hbmColor);
-    end;
-  {$ENDIF}
     Result := TcxBitmap32.CreateSize(AIconSize.cx, AIconSize.cy, True);
     Result.Canvas.Draw(0, 0, AIcon);
   finally
@@ -441,18 +420,6 @@ procedure TfrmWizardControlDemoMain.FormCreate(Sender: TObject);
     SetupAeroStyleFormIcon;
   end;
 
-  procedure SetupLayoutLookAndFeel(ALayoutLookAndFeel: TdxCustomLayoutLookAndFeel);
-  begin
-    lcWelcomePageGroup_Root.LayoutLookAndFeel := ALayoutLookAndFeel;
-    lcEULAPageGroup_Root.LayoutLookAndFeel := ALayoutLookAndFeel;
-    lcActionPageGroup_Root.LayoutLookAndFeel := ALayoutLookAndFeel;
-    lcSelectionPageGroup_Root.LayoutLookAndFeel := ALayoutLookAndFeel;
-    lcPathPageGroup_Root.LayoutLookAndFeel := ALayoutLookAndFeel;
-    lcReadyToInstallPageGroup_Root.LayoutLookAndFeel := ALayoutLookAndFeel;
-    lcInProgressPageGroup_Root.LayoutLookAndFeel := ALayoutLookAndFeel;
-    lcFinishPageGroup_Root.LayoutLookAndFeel := ALayoutLookAndFeel;
-  end;
-
 var
   ASetupSettingsForm: TdxWizardControlDemoSetupForm;
 begin
@@ -468,10 +435,6 @@ begin
       wcMain.OptionsViewStyleAero.EnableTitleAero := not ASetupSettingsForm.SkinForm;
       if wcMain.ViewStyle = wcvsAero then
         SetupAeroStyle;
-      if ASetupSettingsForm.dxSetupFormLayoutControlGroup_Root.LayoutLookAndFeel is TdxLayoutCxLookAndFeel then
-        SetupLayoutLookAndFeel(dxLayoutCxLookAndFeel)
-      else
-        SetupLayoutLookAndFeel(dxLayoutStandardLookAndFeel);
       if ASetupSettingsForm.SkinForm then
         FSkinController := TdxSkinController.Create(Self);
     end

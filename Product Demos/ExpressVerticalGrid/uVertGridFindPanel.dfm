@@ -1,14 +1,19 @@
 inherited frmVerticalGridFindPanel: TfrmVerticalGridFindPanel
   Width = 746
   Height = 495
+  ExplicitWidth = 746
+  ExplicitHeight = 495
   inherited lcFrame: TdxLayoutControl
     Width = 746
     Height = 495
+    ExplicitWidth = 746
+    ExplicitHeight = 495
     object VerticalGrid: TcxDBVerticalGrid [0]
-      Left = 10
-      Top = 10
-      Width = 362
-      Height = 420
+      Left = 7
+      Top = 7
+      Width = 364
+      Height = 443
+      BorderStyle = cxcbsNone
       FindPanel.DisplayMode = fpdmManual
       FindPanel.Layout = fplCompact
       FindPanel.UseExtendedSyntax = True
@@ -19,7 +24,6 @@ inherited frmVerticalGridFindPanel: TfrmVerticalGridFindPanel
       OptionsView.RowHeight = 20
       OptionsView.ValueWidth = 170
       OptionsView.RecordsInterval = 2
-      Navigator.Buttons.CustomButtons = <>
       ScrollbarAnnotations.CustomAnnotations = <>
       TabOrder = 0
       DataController.DataSource = dmMain.dsEmployeesGroups
@@ -114,107 +118,84 @@ inherited frmVerticalGridFindPanel: TfrmVerticalGridFindPanel
     end
     object cbeDisplayMode: TcxComboBox [1]
       Left = 496
-      Top = 98
+      Top = 107
       Properties.DropDownListStyle = lsFixedList
       Properties.Items.Strings = (
         'Never'
         'Manual (Focus the grid and press Ctrl+F)'
         'Always')
       Properties.OnChange = cbeDisplayModePropertiesChange
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
-      Style.ButtonStyle = bts3D
-      Style.PopupBorderStyle = epbsFrame3D
       TabOrder = 3
       Text = 'Manual (Focus the grid and press Ctrl+F)'
-      Width = 228
+      Width = 234
     end
     object seFindDelay: TcxSpinEdit [2]
       Left = 496
-      Top = 152
+      Top = 161
       Properties.MaxValue = 5000.000000000000000000
       Properties.MinValue = 100.000000000000000000
       Properties.OnChange = seFindDelayPropertiesChange
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
-      Style.ButtonStyle = bts3D
       TabOrder = 5
       Value = 1000
-      Width = 228
+      Width = 234
     end
     object cbeFindPanelPosition: TcxComboBox [3]
       Left = 496
-      Top = 125
+      Top = 134
       Properties.DropDownListStyle = lsFixedList
       Properties.Items.Strings = (
         'Top'
         'Bottom')
       Properties.OnChange = cbeFindPanelPositionPropertiesChange
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
-      Style.ButtonStyle = bts3D
-      Style.PopupBorderStyle = epbsFrame3D
       TabOrder = 4
       Text = 'Top'
-      Width = 228
+      Width = 234
     end
     object icbFindFilterColumns: TcxImageComboBox [4]
       Left = 496
-      Top = 179
+      Top = 188
       Properties.Items = <>
       Properties.OnChange = icbFindFilterColumnsPropertiesChange
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
-      Style.ButtonStyle = bts3D
-      Style.PopupBorderStyle = epbsFrame3D
       TabOrder = 6
-      Width = 228
+      Width = 234
     end
     object cbeBehavior: TcxComboBox [5]
       Left = 496
-      Top = 55
+      Top = 64
       Properties.DropDownListStyle = lsFixedList
       Properties.Items.Strings = (
         'Filter'
         'Search')
       Properties.OnChange = cbeBehaviorPropertiesChange
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
       Style.TransparentBorder = False
-      Style.ButtonStyle = bts3D
-      Style.PopupBorderStyle = epbsFrame3D
       TabOrder = 2
       Text = 'Filter'
-      Width = 228
+      Width = 234
     end
     object cbeLayout: TcxComboBox [6]
       Left = 496
-      Top = 28
+      Top = 37
       Properties.DropDownListStyle = lsFixedList
       Properties.Items.Strings = (
         'Default'
         'Compact')
       Properties.OnEditValueChanged = cbeLayoutPropertiesEditValueChanged
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
       Style.TransparentBorder = False
-      Style.ButtonStyle = bts3D
-      Style.PopupBorderStyle = epbsFrame3D
       TabOrder = 1
       Text = 'Compact'
-      Width = 228
+      Width = 234
     end
     inherited lgSetupTools: TdxLayoutGroup
       Visible = True
       SizeOptions.Width = 350
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liContent: TdxLayoutItem
       Parent = lgContent
       AlignHorz = ahClient
       AlignVert = avClient
@@ -223,7 +204,6 @@ inherited frmVerticalGridFindPanel: TfrmVerticalGridFindPanel
       Control = VerticalGrid
       ControlOptions.OriginalHeight = 260
       ControlOptions.OriginalWidth = 150
-      ControlOptions.ShowBorder = False
       Index = 0
     end
     object dxLayoutGroup1: TdxLayoutGroup
@@ -233,7 +213,6 @@ inherited frmVerticalGridFindPanel: TfrmVerticalGridFindPanel
       SizeOptions.AssignedValues = [sovSizableHorz]
       SizeOptions.SizableHorz = False
       SizeOptions.Width = 320
-      ButtonOptions.Buttons = <>
       ItemIndex = 3
       ShowBorder = False
       Index = 2
@@ -285,7 +264,6 @@ inherited frmVerticalGridFindPanel: TfrmVerticalGridFindPanel
       Parent = lgCheckBoxes
       CaptionOptions.Text = 'New Group'
       CaptionOptions.Visible = False
-      ButtonOptions.Buttons = <>
       ItemIndex = 2
       ShowBorder = False
       Index = 0
@@ -297,7 +275,6 @@ inherited frmVerticalGridFindPanel: TfrmVerticalGridFindPanel
       CaptionOptions.Text = 'New Group'
       CaptionOptions.Visible = False
       SizeOptions.Width = 160
-      ButtonOptions.Buttons = <>
       ItemIndex = 3
       ShowBorder = False
       Index = 2
@@ -314,7 +291,6 @@ inherited frmVerticalGridFindPanel: TfrmVerticalGridFindPanel
     object lgCheckBoxes: TdxLayoutGroup
       Parent = lgSetupTools
       CaptionOptions.Text = 'New Group'
-      ButtonOptions.Buttons = <>
       ShowBorder = False
       Index = 4
     end
@@ -330,7 +306,6 @@ inherited frmVerticalGridFindPanel: TfrmVerticalGridFindPanel
     object dxLayoutGroup4: TdxLayoutGroup
       Parent = lgSetupTools
       CaptionOptions.Text = 'New Group'
-      ButtonOptions.Buttons = <>
       ShowBorder = False
       Index = 0
     end
@@ -395,7 +370,13 @@ inherited frmVerticalGridFindPanel: TfrmVerticalGridFindPanel
   end
   inherited dxFrameLayoutLookAndFeelList: TdxLayoutLookAndFeelList
     inherited dxLayoutBoldItemCaption: TdxLayoutCxLookAndFeel
-      PixelsPerInch = 96
+      ItemOptions.CaptionOptions.Font.Height = -88
+      Offsets.ControlOffsetHorz = 24
+      Offsets.ControlOffsetVert = 24
+      Offsets.ItemOffset = 32
+      Offsets.RootItemsAreaOffsetHorz = 56
+      Offsets.RootItemsAreaOffsetVert = 56
+      PixelsPerInch = 192
     end
   end
   object alCustomCheckBoxes: TActionList

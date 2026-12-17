@@ -96,11 +96,6 @@ begin
   end;
   edCategory.RepositoryItem := TMailClientDemoTasksFrame(Owner).edrepTaskCategory;
   AssignStatusItems;
-  if fmMailClientDemoMain.HasSkinPalette then
-  begin
-    dxBarManager1.LargeImages := ilLargeImagesSVG;
-    dxBarManager1.Images := ilSmallImagesSVG;
-  end;
 end;
 
 procedure TfmTask.FormCreate(Sender: TObject);

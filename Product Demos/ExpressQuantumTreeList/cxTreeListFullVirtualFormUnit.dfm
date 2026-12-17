@@ -38,7 +38,7 @@ inherited frmFullVirtual: TfrmFullVirtual
     inherited dxLayoutSplitterItem1: TdxLayoutSplitterItem
       Index = 0
     end
-    inherited dxLayoutItem1: TdxLayoutItem
+    inherited liTreeList: TdxLayoutItem
       Index = 0
     end
     inherited dxLayoutGroup1: TdxLayoutGroup

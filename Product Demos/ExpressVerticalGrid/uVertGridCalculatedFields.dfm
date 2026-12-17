@@ -5,6 +5,7 @@ inherited frmCalculatedFields: TfrmCalculatedFields
       Top = 10
       Width = 217
       Height = 230
+      BorderStyle = cxcbsNone
       FilterBox.Visible = fvNonEmpty
       Filtering.RowExcelPopup.ApplyChanges = efacImmediately
       Filtering.RowExcelPopup.DateTimeValuesPageType = dvptTree
@@ -208,7 +209,7 @@ inherited frmCalculatedFields: TfrmCalculatedFields
       Visible = True
       ItemIndex = 1
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liContent: TdxLayoutItem
       Parent = lgContent
       AlignHorz = ahClient
       AlignVert = avClient
@@ -217,7 +218,6 @@ inherited frmCalculatedFields: TfrmCalculatedFields
       Control = VerticalGrid
       ControlOptions.OriginalHeight = 276
       ControlOptions.OriginalWidth = 150
-      ControlOptions.ShowBorder = False
       Index = 0
     end
     object dxLayoutItem2: TdxLayoutItem
@@ -247,7 +247,13 @@ inherited frmCalculatedFields: TfrmCalculatedFields
   inherited dxFrameLayoutLookAndFeelList: TdxLayoutLookAndFeelList
     Top = 24
     inherited dxLayoutBoldItemCaption: TdxLayoutCxLookAndFeel
-      PixelsPerInch = 96
+      ItemOptions.CaptionOptions.Font.Height = -88
+      Offsets.ControlOffsetHorz = 24
+      Offsets.ControlOffsetVert = 24
+      Offsets.ItemOffset = 32
+      Offsets.RootItemsAreaOffsetHorz = 56
+      Offsets.RootItemsAreaOffsetVert = 56
+      PixelsPerInch = 192
     end
   end
 end

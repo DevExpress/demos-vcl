@@ -7,6 +7,7 @@ inherited cxDBTreeListDemoUnitForm: TcxDBTreeListDemoUnitForm
       Top = 10
       Width = 259
       Height = 262
+      BorderStyle = cxcbsNone
       Bands = <>
       OptionsBehavior.ChangeDelay = 1000
       RootValue = -1
@@ -28,14 +29,13 @@ inherited cxDBTreeListDemoUnitForm: TcxDBTreeListDemoUnitForm
     inherited dxLayoutAutoCreatedGroup1: TdxLayoutAutoCreatedGroup
       Index = 1
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liTreeList: TdxLayoutItem
       Parent = lgMainGroup
       AlignHorz = ahClient
       AlignVert = avClient
       Control = tlDB
       ControlOptions.OriginalHeight = 309
       ControlOptions.OriginalWidth = 250
-      ControlOptions.ShowBorder = False
       Index = 0
     end
   end

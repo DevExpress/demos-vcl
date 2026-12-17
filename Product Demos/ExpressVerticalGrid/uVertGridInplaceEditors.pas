@@ -42,7 +42,7 @@ type
     EditRepositoryLabel: TcxEditRepositoryLabel;
     cxStyleRepository1: TcxStyleRepository;
     cxStyle1: TcxStyle;
-    dxLayoutItem1: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     VerticalGrid: TcxVerticalGrid;
     VerticalGridCategoryRow1: TcxCategoryRow;
     vgButtonEditor: TcxEditorRow;
@@ -93,7 +93,7 @@ type
 implementation
 
 uses
-  maindata, dxFrames, FrameIDs, cxDropDownEdit, uStrsConst;
+  MainData, dxFrames, FrameIDs, cxDropDownEdit, uStrsConst;
 
 {$R *.dfm}
 

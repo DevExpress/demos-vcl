@@ -5,11 +5,8 @@ unit dxDemoBaseMainForm;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  System.Types, System.Actions, System.ImageList, System.SysUtils, System.Variants, System.Classes, System.Character,
-  System.Generics.Defaults, System.Generics.Collections,
+  System.UITypes, System.Types, System.Actions, System.ImageList, System.SysUtils, System.Variants,
+  System.Classes, System.Character, System.Generics.Defaults, System.Generics.Collections,
   Winapi.Windows, Winapi.Messages,
   Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.ImgList, Vcl.ActnList, Vcl.Menus, Vcl.StdCtrls,
   cxClasses, cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters, cxContainer, cxEdit, cxLabel, cxTextEdit, cxSplitter,

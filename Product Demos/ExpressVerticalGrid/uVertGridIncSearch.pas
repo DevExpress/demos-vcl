@@ -12,7 +12,7 @@ uses
 type
   TfrmVerticalGridIncSearch = class(TVerticalGridFrame)
     Timer: TTimer;
-    dxLayoutItem1: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     VerticalGrid: TcxDBVerticalGrid;
     VerticalGridBIRTHNAME: TcxDBEditorRow;
     VerticalGridDATEOFBIRTH: TcxDBEditorRow;
@@ -42,7 +42,7 @@ type
 implementation
 
 uses
-  maindata, dxFrames, FrameIDs, uStrsConst;
+  MainData, dxFrames, FrameIDs, uStrsConst;
 
 {$R *.dfm}
 

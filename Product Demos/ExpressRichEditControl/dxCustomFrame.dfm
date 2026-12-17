@@ -38,18 +38,21 @@ object frmCustomFrame: TfrmCustomFrame
     ParentColor = True
     TabOrder = 1
   end
-  object lcDescription: TdxLayoutControl
+  object lcRichEditControl: TdxLayoutControl
     Left = 0
-    Top = 232
+    Top = 57
     Width = 451
-    Height = 73
-    Align = alBottom
+    Height = 248
+    Align = alClient
     ParentBackground = True
     TabOrder = 2
     AutoSize = True
-    object lcDescriptionGroup_Root: TdxLayoutGroup
+    RoundedMode = bTrue
+    ExplicitTop = 232
+    ExplicitHeight = 73
+    object lcRichEditControlGroup_Root: TdxLayoutGroup
       AlignHorz = ahClient
-      AlignVert = avBottom
+      AlignVert = avClient
       CaptionOptions.Visible = False
       Hidden = True
       LayoutDirection = ldHorizontal
@@ -57,9 +60,9 @@ object frmCustomFrame: TfrmCustomFrame
       Index = -1
     end
     object lblDescription: TdxLayoutLabeledItem
-      Parent = lcDescriptionGroup_Root
+      Parent = lcRichEditControlGroup_Root
       AlignHorz = ahClient
-      AlignVert = avCenter
+      AlignVert = avBottom
       LayoutLookAndFeel = dxLayoutSkinLookAndFeelDescription
       CaptionOptions.Glyph.SourceDPI = 96
       CaptionOptions.Glyph.Data = {

@@ -1,82 +1,45 @@
 object ServerModeConnectionForm: TServerModeConnectionForm
   Left = 579
   Top = 121
+  AutoSize = True
   BorderStyle = bsDialog
   Caption = 'ExpressQuantumGrid Server Mode Demo'
-  ClientHeight = 648
-  ClientWidth = 446
+  ClientHeight = 623
+  ClientWidth = 505
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
   Font.Name = 'Tahoma'
   Font.Style = []
+  OldCreateOrder = False
   Position = poScreenCenter
   OnShow = FormShow
+  PixelsPerInch = 96
   TextHeight = 13
-  object Panel1: TPanel
+  object dxLayoutControl1: TdxLayoutControl
     Left = 0
     Top = 0
-    Width = 446
-    Height = 648
-    Align = alClient
-    BevelOuter = bvNone
+    Width = 505
+    Height = 623
     TabOrder = 0
     DesignSize = (
-      446
-      648)
-    object lbSQLServer: TcxLabel
-      Left = 8
-      Top = 376
-      Anchors = [akLeft, akBottom]
-      Caption = 'SQL Server:'
-      TabOrder = 0
-      Transparent = True
-    end
-    object lbDatabase: TcxLabel
-      Left = 8
-      Top = 405
-      Anchors = [akLeft, akBottom]
-      Caption = 'Database:'
-      TabOrder = 1
-      Transparent = True
-    end
-    object lbLoginName: TcxLabel
-      Left = 8
-      Top = 562
-      Anchors = [akLeft, akBottom]
-      Caption = 'Login name:'
-      TabOrder = 2
-      Transparent = True
-    end
-    object lbPassword: TcxLabel
-      Left = 8
-      Top = 588
-      Anchors = [akLeft, akBottom]
-      Caption = 'Password:'
-      TabOrder = 3
-      Transparent = True
-    end
-    object lbRecordCount: TcxLabel
-      Left = 279
-      Top = 532
-      Anchors = [akLeft, akBottom]
-      Caption = 'Record count:'
-      TabOrder = 4
-      Transparent = True
-    end
+      505
+      623)
     object edSQLServer: TcxTextEdit
-      Left = 68
-      Top = 375
+      Left = 73
+      Top = 354
       Anchors = [akLeft, akBottom]
       Properties.OnChange = edSQLServerPropertiesChange
-      TabOrder = 5
+      Style.HotTrack = False
+      Style.TransparentBorder = False
+      TabOrder = 2
       Text = 'localhost'
-      Width = 157
+      Width = 198
     end
     object rgConnectUsing: TcxRadioGroup
-      Left = 8
-      Top = 473
+      Left = 10
+      Top = 435
       Anchors = [akLeft, akBottom]
       Caption = ' Connect using: '
       Properties.Items = <
@@ -88,82 +51,89 @@ object ServerModeConnectionForm: TServerModeConnectionForm
         end>
       Properties.OnChange = rgConnectUsingPropertiesChange
       ItemIndex = 0
-      TabOrder = 6
+      Style.TransparentBorder = False
+      TabOrder = 5
       Height = 79
-      Width = 217
+      Width = 261
     end
     object edLoginName: TcxTextEdit
-      Left = 74
-      Top = 561
+      Left = 73
+      Top = 520
       Anchors = [akLeft, akBottom]
       Enabled = False
       Properties.OnChange = edLoginNamePropertiesChange
-      TabOrder = 7
+      Style.HotTrack = False
+      Style.TransparentBorder = False
+      TabOrder = 6
       Text = 'sa'
-      Width = 152
+      Width = 198
     end
     object edPassword: TcxTextEdit
-      Left = 74
-      Top = 588
+      Left = 73
+      Top = 547
       Anchors = [akLeft, akBottom]
       Enabled = False
       Properties.EchoMode = eemPassword
       Properties.OnChange = edPasswordPropertiesChange
-      TabOrder = 8
-      Width = 152
+      Style.HotTrack = False
+      Style.TransparentBorder = False
+      TabOrder = 7
+      Width = 198
     end
     object btAddRecordsAndStartDemo: TcxButton
-      Left = 279
-      Top = 561
-      Width = 167
-      Height = 21
+      Left = 277
+      Top = 512
+      Width = 218
+      Height = 25
       Anchors = [akLeft, akBottom]
       Caption = 'Add Records and Start Demo'
       Enabled = False
-      TabOrder = 9
+      TabOrder = 10
       OnClick = btAddRecordsAndStartDemoClick
     end
     object btStartDemo: TcxButton
-      Left = 279
-      Top = 588
-      Width = 167
-      Height = 21
+      Left = 277
+      Top = 543
+      Width = 218
+      Height = 25
       Anchors = [akLeft, akBottom]
       Caption = 'Start Demo'
       Enabled = False
-      TabOrder = 10
+      TabOrder = 11
       OnClick = btStartDemoClick
     end
     object seCount: TcxSpinEdit
-      Left = 351
-      Top = 531
+      Left = 350
+      Top = 485
       Anchors = [akLeft, akBottom]
       Properties.Alignment.Horz = taRightJustify
       Properties.DisplayFormat = '#,###'
       Properties.Increment = 50000.000000000000000000
       Properties.LargeIncrement = 100000.000000000000000000
       Properties.MinValue = 50000.000000000000000000
-      TabOrder = 11
+      Style.HotTrack = False
+      Style.TransparentBorder = False
+      TabOrder = 9
       Value = 100000
-      Width = 95
+      Width = 145
     end
     object ProgressBar: TcxProgressBar
-      Left = 7
-      Top = 622
+      Left = 10
+      Top = 574
       TabStop = False
       Anchors = [akLeft, akRight, akBottom]
       AutoSize = False
       Properties.PeakValue = 50.000000000000000000
       Properties.ShowTextStyle = cxtsText
+      Style.TransparentBorder = False
       TabOrder = 12
       Height = 10
-      Width = 420
+      Width = 485
     end
     object cxMemo1: TcxMemo
-      Left = 7
-      Top = 8
+      Left = 10
+      Top = 10
       TabStop = False
-      Anchors = [akLeft, akTop, akRight, akBottom]
       Lines.Strings = (
         
           'In this demo, the grid control needs to be connected to a data t' +
@@ -178,76 +148,57 @@ object ServerModeConnectionForm: TServerModeConnectionForm
         
           '4. If the connection succeeds, do one of the following. On the f' +
           'irst run, specify the number of records in the target table and ' +
-          'click the Add Records and Start Demo button. A new database and ' +
-          'a table populated with sample data will be created, and then the' +
-          ' demo will start with the grid control bound to the table. On su' +
-          'bsequent runs, you can add more records to the table or just sta' +
-          'rt the demo without generating additional data.')
+          'click the Add Records and Start Demo button. '
+        ''
+        
+          'A new database and a table populated with sample data will be cr' +
+          'eated, and then the demo will start with the grid control bound ' +
+          'to the table. On subsequent runs, you can add more records to th' +
+          'e table or just start the demo without generating additional dat' +
+          'a.')
       Properties.ReadOnly = True
       Properties.WordWrap = False
-      TabOrder = 13
-      Height = 250
-      Width = 420
-    end
-    object lbTableName: TcxLabel
-      Left = 8
-      Top = 433
-      Anchors = [akLeft, akBottom]
-      Caption = 'Table:'
-      TabOrder = 14
-      Transparent = True
+      Style.HotTrack = False
+      Style.TransparentBorder = False
+      TabOrder = 0
+      Height = 223
+      Width = 485
     end
     object edDatabase: TcxTextEdit
-      Left = 68
-      Top = 404
+      Left = 73
+      Top = 381
       Anchors = [akLeft, akBottom]
       Enabled = False
-      TabOrder = 15
+      Style.HotTrack = False
+      Style.TransparentBorder = False
+      TabOrder = 3
       Text = 'ServerModeGridDemo'
-      Width = 157
+      Width = 198
     end
     object edTableName: TcxTextEdit
-      Left = 68
-      Top = 433
+      Left = 73
+      Top = 408
       Anchors = [akLeft, akBottom]
       Enabled = False
-      TabOrder = 16
+      Style.HotTrack = False
+      Style.TransparentBorder = False
+      TabOrder = 4
       Text = 'ServerModeGridTableDemo'
-      Width = 157
+      Width = 198
     end
     object btTestConnection: TcxButton
-      Left = 279
-      Top = 498
-      Width = 167
-      Height = 23
+      Left = 277
+      Top = 454
+      Width = 218
+      Height = 25
       Anchors = [akLeft, akBottom]
       Caption = 'Test connection'
-      TabOrder = 17
+      TabOrder = 8
       OnClick = btTestConnectionClick
     end
-    object lbCurrentCount: TcxLabel
-      Left = 279
-      Top = 290
-      Anchors = [akLeft, akBottom]
-      AutoSize = False
-      ParentFont = False
-      Style.Font.Charset = DEFAULT_CHARSET
-      Style.Font.Color = clRed
-      Style.Font.Height = -12
-      Style.Font.Name = 'Segoe UI'
-      Style.Font.Style = [fsBold]
-      Style.IsFontAssigned = True
-      Properties.Alignment.Vert = taVCenter
-      Properties.WordWrap = True
-      TabOrder = 18
-      Transparent = True
-      Height = 164
-      Width = 167
-      AnchorY = 372
-    end
     object rgConnectionObject: TcxRadioGroup
-      Left = 8
-      Top = 262
+      Left = 10
+      Top = 239
       Anchors = [akLeft, akBottom]
       Caption = 'Connection object: '
       Properties.Items = <
@@ -262,9 +213,206 @@ object ServerModeConnectionForm: TServerModeConnectionForm
         end>
       Properties.OnChange = rgConnectionObjectPropertiesChange
       ItemIndex = 0
-      TabOrder = 19
-      Height = 104
-      Width = 217
+      Style.TransparentBorder = False
+      TabOrder = 1
+      Height = 109
+      Width = 261
+    end
+    object dxLayoutControl1Group_Root: TdxLayoutGroup
+      AlignHorz = ahLeft
+      AlignVert = avTop
+      Hidden = True
+      LayoutDirection = ldHorizontal
+      ShowBorder = False
+      Index = -1
+    end
+    object dxLayoutGroup1: TdxLayoutGroup
+      Parent = dxLayoutControl1Group_Root
+      AlignHorz = ahClient
+      AlignVert = avClient
+      CaptionOptions.Text = 'Hidden Group'
+      Hidden = True
+      ItemIndex = 1
+      ShowBorder = False
+      Index = 0
+    end
+    object dxLayoutItem1: TdxLayoutItem
+      Parent = dxLayoutGroup1
+      CaptionOptions.Text = 'cxMemo1'
+      CaptionOptions.Visible = False
+      Control = cxMemo1
+      ControlOptions.OriginalHeight = 223
+      ControlOptions.OriginalWidth = 485
+      ControlOptions.ShowBorder = False
+      Index = 0
+    end
+    object dxLayoutGroup2: TdxLayoutGroup
+      Parent = dxLayoutGroup1
+      CaptionOptions.Text = 'Hidden Group'
+      Hidden = True
+      ItemIndex = 1
+      LayoutDirection = ldHorizontal
+      ShowBorder = False
+      Index = 1
+    end
+    object dxLayoutGroup3: TdxLayoutGroup
+      Parent = dxLayoutGroup2
+      AlignVert = avBottom
+      CaptionOptions.Text = 'Hidden Group'
+      Hidden = True
+      ShowBorder = False
+      Index = 0
+    end
+    object dxLayoutItem2: TdxLayoutItem
+      Parent = dxLayoutGroup3
+      AlignVert = avBottom
+      CaptionOptions.Text = 'rgConnectionObject'
+      CaptionOptions.Visible = False
+      Control = rgConnectionObject
+      ControlOptions.AutoColor = True
+      ControlOptions.OriginalHeight = 109
+      ControlOptions.OriginalWidth = 261
+      ControlOptions.ShowBorder = False
+      Index = 0
+    end
+    object dxLayoutItem3: TdxLayoutItem
+      Parent = dxLayoutGroup3
+      AlignVert = avBottom
+      CaptionOptions.Text = 'SQL Server:'
+      Control = edSQLServer
+      ControlOptions.OriginalHeight = 21
+      ControlOptions.OriginalWidth = 157
+      ControlOptions.ShowBorder = False
+      Index = 1
+    end
+    object dxLayoutItem4: TdxLayoutItem
+      Parent = dxLayoutGroup3
+      AlignVert = avBottom
+      CaptionOptions.Text = 'Database:'
+      Control = edDatabase
+      ControlOptions.OriginalHeight = 21
+      ControlOptions.OriginalWidth = 157
+      ControlOptions.ShowBorder = False
+      Enabled = False
+      Index = 2
+    end
+    object dxLayoutItem5: TdxLayoutItem
+      Parent = dxLayoutGroup3
+      AlignVert = avBottom
+      CaptionOptions.Text = 'Table:'
+      Control = edTableName
+      ControlOptions.OriginalHeight = 21
+      ControlOptions.OriginalWidth = 157
+      ControlOptions.ShowBorder = False
+      Enabled = False
+      Index = 3
+    end
+    object dxLayoutItem6: TdxLayoutItem
+      Parent = dxLayoutGroup3
+      AlignVert = avBottom
+      CaptionOptions.Text = 'rgConnectUsing'
+      CaptionOptions.Visible = False
+      Control = rgConnectUsing
+      ControlOptions.AutoColor = True
+      ControlOptions.OriginalHeight = 79
+      ControlOptions.OriginalWidth = 217
+      ControlOptions.ShowBorder = False
+      Index = 4
+    end
+    object dxLayoutItem9: TdxLayoutItem
+      Parent = dxLayoutGroup3
+      AlignVert = avBottom
+      CaptionOptions.Text = 'Login name:'
+      Control = edLoginName
+      ControlOptions.OriginalHeight = 21
+      ControlOptions.OriginalWidth = 157
+      ControlOptions.ShowBorder = False
+      Enabled = False
+      Index = 5
+    end
+    object dxLayoutItem11: TdxLayoutItem
+      Parent = dxLayoutGroup3
+      AlignVert = avBottom
+      CaptionOptions.Text = 'Password:'
+      Control = edPassword
+      ControlOptions.OriginalHeight = 21
+      ControlOptions.OriginalWidth = 157
+      ControlOptions.ShowBorder = False
+      Enabled = False
+      Index = 6
+    end
+    object dxLayoutGroup4: TdxLayoutGroup
+      Parent = dxLayoutGroup2
+      AlignHorz = ahClient
+      AlignVert = avBottom
+      CaptionOptions.Text = 'Hidden Group'
+      Hidden = True
+      ShowBorder = False
+      Index = 1
+    end
+    object lbCurrentCount: TdxLayoutLabeledItem
+      Parent = dxLayoutGroup4
+      AlignVert = avBottom
+      SizeOptions.Height = 50
+      SizeOptions.Width = 167
+      CaptionOptions.AlignVert = tavBottom
+      CaptionOptions.WordWrap = True
+      Index = 0
+    end
+    object dxLayoutItem7: TdxLayoutItem
+      Parent = dxLayoutGroup4
+      AlignVert = avBottom
+      CaptionOptions.Text = 'btTestConnection'
+      CaptionOptions.Visible = False
+      Control = btTestConnection
+      ControlOptions.OriginalHeight = 25
+      ControlOptions.OriginalWidth = 167
+      ControlOptions.ShowBorder = False
+      Index = 1
+    end
+    object dxLayoutItem8: TdxLayoutItem
+      Parent = dxLayoutGroup4
+      AlignVert = avBottom
+      CaptionOptions.Text = 'Record count:'
+      Control = seCount
+      ControlOptions.OriginalHeight = 21
+      ControlOptions.OriginalWidth = 95
+      ControlOptions.ShowBorder = False
+      Index = 2
+    end
+    object dxLayoutItem10: TdxLayoutItem
+      Parent = dxLayoutGroup4
+      AlignVert = avBottom
+      CaptionOptions.Text = 'btAddRecordsAndStartDemo'
+      CaptionOptions.Visible = False
+      Control = btAddRecordsAndStartDemo
+      ControlOptions.OriginalHeight = 25
+      ControlOptions.OriginalWidth = 167
+      ControlOptions.ShowBorder = False
+      Enabled = False
+      Index = 3
+    end
+    object dxLayoutItem12: TdxLayoutItem
+      Parent = dxLayoutGroup4
+      AlignVert = avBottom
+      CaptionOptions.Text = 'btStartDemo'
+      CaptionOptions.Visible = False
+      Control = btStartDemo
+      ControlOptions.OriginalHeight = 25
+      ControlOptions.OriginalWidth = 167
+      ControlOptions.ShowBorder = False
+      Enabled = False
+      Index = 4
+    end
+    object dxLayoutItem13: TdxLayoutItem
+      Parent = dxLayoutGroup1
+      CaptionOptions.Text = 'ProgressBar'
+      CaptionOptions.Visible = False
+      Control = ProgressBar
+      ControlOptions.OriginalHeight = 10
+      ControlOptions.OriginalWidth = 420
+      ControlOptions.ShowBorder = False
+      Index = 2
     end
   end
 end

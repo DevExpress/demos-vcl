@@ -1,5 +1,6 @@
 inherited frmCustomVertGridMultiRecords: TfrmCustomVertGridMultiRecords
   inherited lcFrame: TdxLayoutControl
+    ExplicitWidth = 1740
     object cxDBVerticalGrid: TcxDBVerticalGrid [0]
       Left = 12
       Top = 12
@@ -86,7 +87,6 @@ inherited frmCustomVertGridMultiRecords: TfrmCustomVertGridMultiRecords
         Version = 1
       end
       object fldCyl: TcxDBEditorRow
-        Properties.Caption = 'Cylinders'
         Properties.EditPropertiesClassName = 'TcxSpinEditProperties'
         Properties.DataBinding.FieldName = 'Cylinders'
         ID = 7
@@ -195,7 +195,7 @@ inherited frmCustomVertGridMultiRecords: TfrmCustomVertGridMultiRecords
     inherited lgContent: TdxLayoutGroup
       CaptionOptions.Visible = False
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liContent: TdxLayoutItem
       Parent = lgContent
       AlignHorz = ahClient
       AlignVert = avClient
@@ -203,11 +203,6 @@ inherited frmCustomVertGridMultiRecords: TfrmCustomVertGridMultiRecords
       ControlOptions.OriginalHeight = 636
       ControlOptions.OriginalWidth = 150
       Index = 0
-    end
-  end
-  inherited dxFrameLayoutLookAndFeelList: TdxLayoutLookAndFeelList
-    inherited dxLayoutBoldItemCaption: TdxLayoutCxLookAndFeel
-      PixelsPerInch = 96
     end
   end
 end

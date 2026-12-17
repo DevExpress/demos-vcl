@@ -8,7 +8,8 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs, dxCore, cxClasses, dxBar, cxGraphics,
   cxControls, cxLookAndFeels, cxLookAndFeelPainters, Vcl.Menus, cxContainer, cxEdit, dxLayoutContainer, dxLayoutControlAdapters,
   dxLayoutcxEditAdapters, cxTextEdit, cxMaskEdit, cxSpinEdit, Vcl.StdCtrls, cxButtons, dxPSCore, dxPSPrVw, dxLayoutControl,
-  dxLayoutLookAndFeels, dxMessageDialog, dxRibbon, Vcl.ImgList, cxImageList, MailClientDemoData;
+  dxLayoutLookAndFeels, dxMessageDialog, dxRibbon, Vcl.ImgList, cxImageList, MailClientDemoData,
+  System.ImageList;
 
 type
 
@@ -191,7 +192,7 @@ const
 begin
   btnPrintCollate.Caption := bliCollation.Items[bliCollation.ItemIndex];
   btnPrintCollate.Description := Descriptions[bliCollation.ItemIndex = 1];
-  btnPrintCollate.OptionsImage.ImageIndex := 61 + Ord(bliCollation.ItemIndex = 0);
+  btnPrintCollate.OptionsImage.ImageIndex := 62 + bliCollation.ItemIndex;
 end;
 
 procedure TfrmPrinting.bliPageOrientationClick(Sender: TObject);

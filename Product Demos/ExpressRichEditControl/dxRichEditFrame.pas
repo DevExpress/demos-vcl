@@ -14,6 +14,7 @@ uses
 type
   TfrmRichEditFrame = class(TfrmCustomFrame)
     RichEditControl: TdxRichEditControl;
+    liRichEditControl: TdxLayoutItem;
     procedure RichEditControlSelectionChanged(Sender: TObject);
   protected
     function GetActiveRichEdit: TdxRichEditControl; override;

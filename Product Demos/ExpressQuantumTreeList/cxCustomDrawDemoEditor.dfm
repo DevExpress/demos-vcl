@@ -225,7 +225,7 @@ object CustomDrawDemoEditorForm: TCustomDrawDemoEditorForm
       ShowBorder = False
       Index = 0
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liTreeList: TdxLayoutItem
       Parent = dxLayoutGroup1
       AlignHorz = ahLeft
       AlignVert = avTop

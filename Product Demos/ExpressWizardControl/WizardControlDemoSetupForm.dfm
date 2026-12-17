@@ -34,6 +34,7 @@ object dxWizardControlDemoSetupForm: TdxWizardControlDemoSetupForm
       Top = 11
       Caption = 'Select look && feel:'
       Style.HotTrack = False
+      TabOrder = 0
       Transparent = True
     end
     object rgTransitionEffect: TcxRadioGroup
@@ -100,7 +101,7 @@ object dxWizardControlDemoSetupForm: TdxWizardControlDemoSetupForm
       ModalResult = 1
       TabOrder = 5
     end
-    object dxGalleryControl1: TdxGalleryControl
+    object gcSkinGallery: TdxGalleryControl
       Left = 11
       Top = 34
       Width = 375
@@ -110,12 +111,11 @@ object dxWizardControlDemoSetupForm: TdxWizardControlDemoSetupForm
       OptionsView.Item.Image.ShowFrame = False
       OptionsView.Item.Text.Position = posBottom
       TabOrder = 1
-      OnItemClick = dxGalleryControl1ItemClick
+      OnItemClick = gcSkinGalleryItemClick
     end
     object dxSetupFormLayoutControlGroup_Root: TdxLayoutGroup
       AlignHorz = ahLeft
       AlignVert = avTop
-      LayoutLookAndFeel = dxLayoutCxLookAndFeel
       Hidden = True
       ItemIndex = 2
       ShowBorder = False
@@ -174,7 +174,7 @@ object dxWizardControlDemoSetupForm: TdxWizardControlDemoSetupForm
     object dxSetupFormLayoutControlItem2: TdxLayoutItem
       Parent = dxSetupFormLayoutControlGroup2
       CaptionOptions.VisibleElements = [cveImage]
-      Control = dxGalleryControl1
+      Control = gcSkinGallery
       ControlOptions.OriginalHeight = 333
       ControlOptions.OriginalWidth = 375
       ControlOptions.ShowBorder = False
@@ -205,13 +205,6 @@ object dxWizardControlDemoSetupForm: TdxWizardControlDemoSetupForm
       LayoutDirection = ldHorizontal
       ShowBorder = False
       Index = 2
-    end
-  end
-  object dxLayoutLookAndFeelList: TdxLayoutLookAndFeelList
-    Left = 320
-    Top = 4
-    object dxLayoutCxLookAndFeel: TdxLayoutCxLookAndFeel
-      PixelsPerInch = 96
     end
   end
   object cxImageList1: TcxImageList

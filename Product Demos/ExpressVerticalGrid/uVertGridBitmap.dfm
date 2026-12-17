@@ -114,7 +114,7 @@ inherited frmVertGridBitmap: TfrmVertGridBitmap
         Version = 1
       end
     end
-    inherited dxLayoutItem1: TdxLayoutItem
+    inherited liContent: TdxLayoutItem
       CaptionOptions.Text = 'cxDBVerticalGrid'
       CaptionOptions.Visible = False
     end

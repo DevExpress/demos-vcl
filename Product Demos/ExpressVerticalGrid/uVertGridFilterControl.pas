@@ -15,7 +15,7 @@ type
   TfrmVerticalGridFilterControl = class(TVerticalGridFrame)
     OpenDialog: TdxOpenFileDialog;
     SaveDialog: TdxSaveFileDialog;
-    dxLayoutItem1: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     VerticalGrid: TcxDBVerticalGrid;
     VerticalGridFIRSTNAME: TcxDBEditorRow;
     VerticalGridLASTNAME: TcxDBEditorRow;
@@ -57,7 +57,7 @@ type
 implementation
 
 uses
-  maindata, dxFrames, FrameIDs, uStrsConst, cxFilterControlStrs, dxCore;
+  MainData, dxFrames, FrameIDs, uStrsConst, cxFilterControlStrs, dxCore;
 
 {$R *.dfm}
 

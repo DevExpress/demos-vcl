@@ -45,10 +45,7 @@ type
 implementation
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  dxFrames, FrameIDs, System.Math, uStrsConst;
+  System.UITypes, dxFrames, FrameIDs, System.Math, uStrsConst;
 
 {$R *.dfm}
 

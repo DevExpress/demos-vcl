@@ -1,10 +1,11 @@
 inherited frmVerticalGridFilterPopup: TfrmVerticalGridFilterPopup
   inherited lcFrame: TdxLayoutControl
     object VerticalGrid: TcxDBVerticalGrid [0]
-      Left = 10
-      Top = 10
-      Width = 177
-      Height = 247
+      Left = 7
+      Top = 7
+      Width = 179
+      Height = 253
+      BorderStyle = cxcbsNone
       FilterBox.Visible = fvNonEmpty
       FindPanel.DisplayMode = fpdmManual
       FindPanel.UseExtendedSyntax = True
@@ -17,7 +18,6 @@ inherited frmVerticalGridFilterPopup: TfrmVerticalGridFilterPopup
       OptionsView.ValueWidth = 170
       OptionsView.RecordsInterval = 2
       OptionsBehavior.RowFiltering = bTrue
-      Navigator.Buttons.CustomButtons = <>
       ScrollbarAnnotations.CustomAnnotations = <>
       TabOrder = 0
       DataController.DataSource = dmMain.dsEmployeesGroups
@@ -112,59 +112,49 @@ inherited frmVerticalGridFilterPopup: TfrmVerticalGridFilterPopup
     end
     object cbApplyMultiSelectChanges: TcxComboBox [1]
       Left = 336
-      Top = 113
+      Top = 119
       Properties.DropDownListStyle = lsFixedList
       Properties.Items.Strings = (
         'Immediately'
         'OnButtonClick')
       Properties.OnEditValueChanged = seMRUItemListCountPropertiesChange
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
       Style.TransparentBorder = False
-      Style.ButtonStyle = bts3D
-      Style.PopupBorderStyle = epbsFrame3D
       TabOrder = 1
       Text = 'Immediately'
-      Width = 93
+      Width = 99
     end
     object seMRUItemListCount: TcxSpinEdit [2]
       Left = 336
-      Top = 140
+      Top = 146
       Enabled = False
       Properties.AssignedValues.MinValue = True
       Properties.MaxValue = 15.000000000000000000
       Properties.OnEditValueChanged = cbApplyMultiSelectChangesPropertiesEditValueChanged
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
       Style.TransparentBorder = False
-      Style.ButtonStyle = bts3D
       TabOrder = 2
       Value = 5
-      Width = 93
+      Width = 99
     end
     object seMaxDropDownItemCount: TcxSpinEdit [3]
       Left = 336
-      Top = 167
+      Top = 173
       Properties.AssignedValues.MinValue = True
       Properties.MaxValue = 20.000000000000000000
       Properties.OnEditValueChanged = seMaxDropDownItemCountPropertiesEditValueChanged
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
       Style.TransparentBorder = False
-      Style.ButtonStyle = bts3D
       TabOrder = 3
       Value = 15
-      Width = 93
+      Width = 99
     end
     inherited lgSetupTools: TdxLayoutGroup
       Visible = True
       SizeOptions.Width = 240
       ItemIndex = 2
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liContent: TdxLayoutItem
       Parent = lgContent
       AlignHorz = ahClient
       AlignVert = avClient
@@ -173,7 +163,6 @@ inherited frmVerticalGridFilterPopup: TfrmVerticalGridFilterPopup
       Control = VerticalGrid
       ControlOptions.OriginalHeight = 260
       ControlOptions.OriginalWidth = 150
-      ControlOptions.ShowBorder = False
       Index = 0
     end
     object dxLayoutGroup1: TdxLayoutGroup
@@ -271,8 +260,13 @@ inherited frmVerticalGridFilterPopup: TfrmVerticalGridFilterPopup
   end
   inherited dxFrameLayoutLookAndFeelList: TdxLayoutLookAndFeelList
     inherited dxLayoutBoldItemCaption: TdxLayoutCxLookAndFeel
-      ItemOptions.CaptionOptions.Font.Height = -39
-      PixelsPerInch = 144
+      ItemOptions.CaptionOptions.Font.Height = -52
+      Offsets.ControlOffsetHorz = 16
+      Offsets.ControlOffsetVert = 16
+      Offsets.ItemOffset = 21
+      Offsets.RootItemsAreaOffsetHorz = 37
+      Offsets.RootItemsAreaOffsetVert = 37
+      PixelsPerInch = 192
     end
   end
   object alCustomCheckBoxes: TActionList

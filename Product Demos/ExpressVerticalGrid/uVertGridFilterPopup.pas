@@ -16,7 +16,7 @@ uses
 type
   TfrmVerticalGridFilterPopup = class(TVerticalGridFrame)
     VerticalGrid: TcxDBVerticalGrid;
-    dxLayoutItem1: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     VerticalGridRecId: TcxDBEditorRow;
     VerticalGridId: TcxDBEditorRow;
     VerticalGridParentId: TcxDBEditorRow;
@@ -66,7 +66,7 @@ implementation
 {$R *.dfm}
 
 uses
-  maindata, dxFrames, FrameIDs, uStrsConst, dxFilterValueContainer;
+  MainData, dxFrames, FrameIDs, uStrsConst, dxFilterValueContainer;
 
 { TfrmVerticalGridFindPanel }
 

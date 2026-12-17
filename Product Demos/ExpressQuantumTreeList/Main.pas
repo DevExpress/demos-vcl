@@ -5,11 +5,8 @@ unit Main;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
-  Vcl.Dialogs,
+  System.UITypes, System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants,
+  System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
   cxGraphics, cxControls, cxLookAndFeels,
   cxLookAndFeelPainters, dxRibbonSkins, cxContainer, cxEdit, dxPSGlbl, dxPSUtl,
   dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
@@ -31,7 +28,6 @@ type
   TcxTreeListDemoUnitInfo = class;
 
   TfrmMain = class(TfrmMainBase)
-    pnTreeListSite: TcxGroupBox;
     imgExplorer: TImageList;
     ilNavBar: TcxImageList;
     nbgNew: TdxNavBarGroup;
@@ -421,7 +417,7 @@ begin
   APrevUnit := FDemoUnit;
   FDemoUnit := AUnit;
   if DemoUnit <> nil then
-    DemoUnit.SetParent(pnTreeListSite);
+    DemoUnit.SetParent(plClient);
   if APrevUnit <> nil then
     APrevUnit.SetParent(nil);
   SynchronizeMenuItems;

@@ -5,11 +5,9 @@ unit cxEditorsDemoMain;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
-  Vcl.Dialogs, dxLayoutControl, cxControls, Vcl.StdCtrls, cxLookAndFeels, Vcl.DBCtrls, Vcl.Mask,
+  System.UITypes, System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants,
+  System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
+  dxLayoutControl, cxControls, Vcl.StdCtrls, cxLookAndFeels, Vcl.DBCtrls, Vcl.Mask,
   dxLayoutLookAndFeels, Vcl.ExtCtrls, Vcl.Menus, dxLayoutControlAdapters, Vcl.Grids,
   cxGraphics, cxCurrencyEdit, cxDBEdit, cxCalc, cxDropDownEdit, cxSpinEdit,
   cxTimeEdit, cxContainer, cxEdit, cxTextEdit, cxMaskEdit, cxCalendar,

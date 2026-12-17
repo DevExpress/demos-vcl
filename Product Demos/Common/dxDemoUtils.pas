@@ -55,7 +55,7 @@ const
   dxMapControlPath = 'ExMapControl';
   dxGaugeControlPath = 'ExGauges';
   dxRichEditControlPath = 'Rich_Editor';
-  dxPDFViewerPath = 'pdfviewer'; 
+  dxPDFViewerPath = 'PDFViewer';
   dxEditorsPath = 'ExEditors';
   dxEMFPath = '#Pricing';
   dxWizardControlPath = 'ExWizardControl';
@@ -338,7 +338,8 @@ procedure CreateSkinsMenuItems(ABarManager: TdxBarManager; AViewSubItem: TdxBarS
 procedure CreateSkinsMenuItems(ABarManager: TdxBarManager; ABar: TdxBar; ASkinController: TdxSkinController;
   ARibbon: TdxRibbon; AUseSVGImages: Boolean = False); overload;
 procedure CreateSkinsCompactModeButton(ABar: TdxBar; AAction: TBasicAction);
-function CreateSkinSelector(ABar: TdxBar): TdxRibbonSkinSelector;
+function CreateSkinSelector(ABar: TdxBar): TdxRibbonSkinSelector; overload;
+function CreateSkinSelector(ABar: TdxBar; AOnSelectorCreate: TNotifyEvent): TdxRibbonSkinSelector; overload;
 function GetCaptionWithoutAmpersand(const ACaption: string): string;
 function GetSkinResFileName: string;
 procedure SetNavBarStyle(ANavBar: TdxNavBar; ASkinController: TdxSkinController);
@@ -364,6 +365,7 @@ const
   dxSkinMenuCategory = 3;
 
 type
+  TdxBarManagerAccess = class(TdxBarManager);
   TdxBarItemLinksAccess = class(TdxBarItemLinks);
   TdxRibbonGalleryItemAccess = class(TdxRibbonGalleryItem);
   TcxCustomControlAccess = class(TcxCustomControl);
@@ -852,9 +854,38 @@ begin
   end;
 end;
 
+procedure ItemsNotify(AOnCreateSelector: Pointer; ASender: TObject; AComponent: TComponent; AAction: TListNotification);
+var
+  AEvent: TNotifyEvent;
+begin
+  if not ((AComponent is TdxRibbonSkinSelector) and (AAction = lnAdded)) then
+    Exit;
+
+  AEvent := TNotifyEvent(AOnCreateSelector^);
+  AEvent(AComponent);
+end;
+
 function CreateSkinSelector(ABar: TdxBar): TdxRibbonSkinSelector;
 begin
   Result := TdxRibbonSkinSelector.CreateSkinSelector(ABar, GetSkinResFileName);
+  Result.PaletteChooserOptions.InRibbon.ShowCurrentPalette := True;
+end;
+
+function CreateSkinSelector(ABar: TdxBar; AOnSelectorCreate: TNotifyEvent): TdxRibbonSkinSelector;
+var
+  AOldNotify: TcxComponentListNotifyEvent;
+  AEvent: TMethod;
+begin
+  AOldNotify := TdxBarManagerAccess(ABar.BarManager).ItemList.OnNotify;
+  try
+    AEvent.Data := @TMethod(AOnSelectorCreate);
+    AEvent.Code := @ItemsNotify;
+    TdxBarManagerAccess(ABar.BarManager).ItemList.OnNotify := TcxComponentListNotifyEvent(AEvent);
+
+    Result := CreateSkinSelector(ABar);
+  finally
+    TdxBarManagerAccess(ABar.BarManager).ItemList.OnNotify := AOldNotify;
+  end;
 end;
 
 function GetCaptionWithoutAmpersand(const ACaption: string): string;

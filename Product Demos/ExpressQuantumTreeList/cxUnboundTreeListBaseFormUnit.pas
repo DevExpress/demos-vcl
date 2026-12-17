@@ -12,7 +12,7 @@ uses
 
 type
   TcxUnboundTreeListDemoUnitForm = class(TcxCustomTreeListDemoUnitForm)
-    dxLayoutItem1: TdxLayoutItem;
+    liTreeList: TdxLayoutItem;
     tlUnbound: TcxTreeList;
   private
     function GetShowBands: Boolean;

@@ -1,12 +1,14 @@
 unit uCheckListBox;
 
+{$I cxVer.inc}
+
 interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
   Vcl.Dialogs, dxFrameCustomControl, cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters, dxLayoutContainer,
   cxContainer, cxEdit, cxCheckListBox, Vcl.ActnList, cxClasses, dxLayoutControl, Vcl.ImgList, cxImageList, cxCheckBox,
-  maindata, Main, dxLayoutcxEditAdapters, dxLayoutControlAdapters, Vcl.Menus, Vcl.StdCtrls, cxButtons, cxSpinEdit, cxTextEdit,
+  MainData, Main, dxLayoutcxEditAdapters, dxLayoutControlAdapters, Vcl.Menus, Vcl.StdCtrls, cxButtons, cxSpinEdit, cxTextEdit,
   cxMaskEdit, cxDropDownEdit;
 
 type
@@ -61,9 +63,7 @@ uses
 
 procedure TfrmCheckListBox.CheckControlStartProperties;
 begin
- {$IFNDEF DELPHI15}
   CheckListBox.DoubleBuffered := False;
- {$ENDIF}
   CheckListBox.Items.BeginUpdate;
   try
     PopulateCheckListBox;

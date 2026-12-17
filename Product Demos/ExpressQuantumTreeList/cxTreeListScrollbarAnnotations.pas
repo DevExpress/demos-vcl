@@ -13,7 +13,7 @@ uses
 
 type
   TfrmScrollbarAnnotations = class(TcxDBTreeListDemoUnitForm)
-    dxLayoutItem2: TdxLayoutItem;
+    liTools: TdxLayoutItem;
     frScrollbarAnnotationControlPanel1: TfrmScrollbarAnnotationControlPanel;
     tlDBTaskName: TcxDBTreeListColumn;
     tlDBFullEmployeeName: TcxDBTreeListColumn;

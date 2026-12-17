@@ -10,7 +10,7 @@ uses
 
 type
   TcxUnboundPivotGridDemoUnitForm = class(TcxCustomPivotGridDemoUnitForm)
-    dxLayoutItem1: TdxLayoutItem;
+    liPivotGrid: TdxLayoutItem;
     UnboundPivot: TcxPivotGrid;
   protected
     function GetPivotGrid: TcxCustomPivotGrid; override;

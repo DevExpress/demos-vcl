@@ -75,7 +75,7 @@ function GetLabelCaption(const ACaption: string): string;
 function GetProgramPath: string;
 procedure ReplaceInRich(ARich: TcxRichEdit; const ATokenStr, S: string;
   AContinuationFind: Boolean = False);
-procedure PopulateCustomerInfoRich(ARich: TcxRichEdit; ACustomerDts: TDataSet);
+procedure PopulateCustomerInfoRich(ARich: TcxRichEdit; ACustomerDataSet: TDataSet);
 procedure FindOne(Sender: TObject; Editor: TcxCustomRichEdit);
 function GetFullAddress(AAddressLine, ACity, AState, AZipCode: string): string;
 function InitializeRich(ARich: TcxRichEdit; AFileName: string;
@@ -145,7 +145,7 @@ begin
       ABasicGlyph.StretchDraw(ABitmapGlyph.Canvas.Handle,
         TdxRectF.Create(0, 0, ASize, ASize),
         TdxRectF.Create(0, 0, ABasicGlyph.Width, ABasicGlyph.Height));
-      if AColor <> clNone then
+      if (AColor <> clNone) and (AColor <> clDefault) then
       begin
         ALineWidth := Round(AScaleFactor.ApplyF(10.0));
         ALineHeight := Round(AScaleFactor.ApplyF(3.0));
@@ -230,12 +230,12 @@ begin
   ARich.SelText := S;
 end;
 
-procedure PopulateCustomerInfoRich(ARich: TcxRichEdit; ACustomerDts: TDataSet);
+procedure PopulateCustomerInfoRich(ARich: TcxRichEdit; ACustomerDataSet: TDataSet);
 var
   AName, ABirthDate, AEMail, APhone, AAddress: string;
 begin
   InitializeRich(ARich, GetProgramPath + 'Data\CustomerFmt.rtf');
-  with ACustomerDts do
+  with ACustomerDataSet do
   begin
     AName := FieldByName('Name').AsString;
     ABirthDate := DateTimeToText(FieldByName('BirthDate').AsDateTime);

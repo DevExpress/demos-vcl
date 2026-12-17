@@ -178,8 +178,6 @@ type
     clNewMailsAttachmentID: TIntegerField;
     clNewMailsSubject: TStringField;
     clNewMailsContent: TBlobField;
-    ilToolbarsSmall: TcxImageList;
-    ilToolbarsLarge: TcxImageList;
     bstRepository: TdxBarScreenTipRepository;
     stMailNew: TdxBarScreenTip;
     stMailReply: TdxScreenTip;
@@ -242,8 +240,6 @@ type
     cxLocalizer1: TcxLocalizer;
     ilToolbarsSmallSVG: TcxImageList;
     ilToolBarsLargeSVG: TcxImageList;
-    icImages: TcxImageCollection;
-    AppButton: TcxImageCollectionItem;
     icImagesSVG: TcxImageCollection;
     AppButtonSVG: TcxImageCollectionItem;
     dsAttachments: TDataSource;

@@ -5,10 +5,8 @@ unit MegaDemoMain;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
+  System.UITypes, System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils,
+  System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
   Vcl.Dialogs, dxSpellChecker, Vcl.StdCtrls, Vcl.ComCtrls, cxControls, cxContainer,
   cxEdit, cxTextEdit, cxMemo, cxRichEdit, Vcl.Menus, cxLookAndFeelPainters,
   cxButtons, cxLookAndFeels, cxLabel, cxDropDownEdit, cxCalendar,

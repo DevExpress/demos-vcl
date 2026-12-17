@@ -135,7 +135,7 @@ inherited frmCompactLayout: TfrmCompactLayout
     inherited lgContent: TdxLayoutGroup
       ItemIndex = 1
     end
-    inherited dxLayoutItem1: TdxLayoutItem
+    inherited liPivotGrid: TdxLayoutItem
       Index = 2
     end
     object lsplCustomizationForm: TdxLayoutSplitterItem

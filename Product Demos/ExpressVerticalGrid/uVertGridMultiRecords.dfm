@@ -111,14 +111,9 @@ inherited frmVertGridMultiRecords: TfrmVertGridMultiRecords
         Version = 1
       end
     end
-    inherited dxLayoutItem1: TdxLayoutItem
+    inherited liContent: TdxLayoutItem
       CaptionOptions.Text = 'cxDBVerticalGrid'
       CaptionOptions.Visible = False
-    end
-  end
-  inherited dxFrameLayoutLookAndFeelList: TdxLayoutLookAndFeelList
-    inherited dxLayoutBoldItemCaption: TdxLayoutCxLookAndFeel
-      PixelsPerInch = 96
     end
   end
 end

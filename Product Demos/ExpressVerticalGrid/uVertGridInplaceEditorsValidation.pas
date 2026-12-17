@@ -27,7 +27,7 @@ type
     dxMemData1PhoneNumber: TStringField;
     dxMemData1Email: TStringField;
     DataSource: TDataSource;
-    dxLayoutItem1: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     VerticalGrid: TcxDBVerticalGrid;
     VerticalGridFirstName: TcxDBEditorRow;
     VerticalGridLastName: TcxDBEditorRow;

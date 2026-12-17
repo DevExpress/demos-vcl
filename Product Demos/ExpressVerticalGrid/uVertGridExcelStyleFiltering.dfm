@@ -1,6 +1,8 @@
 inherited frmExcelStyleFiltering: TfrmExcelStyleFiltering
   Width = 699
   Height = 431
+  ExplicitWidth = 699
+  ExplicitHeight = 431
   inherited lcFrame: TdxLayoutControl
     Width = 699
     Height = 431
@@ -11,6 +13,7 @@ inherited frmExcelStyleFiltering: TfrmExcelStyleFiltering
       Top = 10
       Width = 415
       Height = 356
+      BorderStyle = cxcbsNone
       FilterBox.CriteriaDisplayStyle = fcdsTokens
       FilterBox.Visible = fvNonEmpty
       Filtering.RowExcelPopup.ApplyChanges = efacImmediately
@@ -26,7 +29,6 @@ inherited frmExcelStyleFiltering: TfrmExcelStyleFiltering
       OptionsView.ValueWidth = 170
       OptionsView.RecordsInterval = 2
       OptionsBehavior.RowFiltering = bTrue
-      Navigator.Buttons.CustomButtons = <>
       ScrollbarAnnotations.CustomAnnotations = <>
       TabOrder = 0
       DataController.DataSource = dmMain.dsCarOrders
@@ -179,92 +181,73 @@ inherited frmExcelStyleFiltering: TfrmExcelStyleFiltering
       end
     end
     object cbNumericValuesPageType: TcxComboBox [1]
-      Left = 582
-      Top = 28
+      Left = 592
+      Top = 68
       Properties.DropDownListStyle = lsFixedList
       Properties.Items.Strings = (
         'Range'
         'List')
       Properties.OnEditValueChanged = cbNumericValuesPageTypePropertiesEditValueChanged
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
-      Style.ButtonStyle = bts3D
-      Style.PopupBorderStyle = epbsFrame3D
       TabOrder = 1
       Text = 'Range'
-      Width = 95
+      Width = 81
     end
     object cbDateValuesPageType: TcxComboBox [2]
-      Left = 582
-      Top = 55
+      Left = 592
+      Top = 122
       Properties.DropDownListStyle = lsFixedList
       Properties.Items.Strings = (
         'Tree View'
         'List')
       Properties.OnEditValueChanged = cbDateValuesPageTypePropertiesEditValueChanged
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
-      Style.ButtonStyle = bts3D
-      Style.PopupBorderStyle = epbsFrame3D
-      TabOrder = 2
+      TabOrder = 3
       Text = 'Tree View'
-      Width = 95
+      Width = 81
     end
     object cbApplyChanges: TcxComboBox [3]
-      Left = 582
-      Top = 82
+      Left = 592
+      Top = 95
       Properties.DropDownListStyle = lsFixedList
       Properties.Items.Strings = (
         'Immediately'
         'On Tab Or OK Button Click')
       Properties.OnEditValueChanged = cbApplyChangesPropertiesEditValueChanged
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
-      Style.ButtonStyle = bts3D
-      Style.PopupBorderStyle = epbsFrame3D
-      TabOrder = 3
+      TabOrder = 2
       Text = 'Immediately'
-      Height = 21
-      Width = 95
+      Width = 81
     end
     object cbFilteredItemsList: TcxCheckBox [4]
-      Left = 451
-      Top = 109
+      Left = 463
+      Top = 149
       Caption = 'Show Filtered Items Only'
       Properties.OnEditValueChanged = cbFilteredItemsListPropertiesEditValueChanged
       State = cbsChecked
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
       TabOrder = 4
       Transparent = True
     end
     object cbCriteriaDisplayStyle: TcxComboBox [5]
-      Left = 290
-      Top = 166
+      Left = 555
+      Top = 186
       Properties.DropDownListStyle = lsFixedList
       Properties.Items.Strings = (
         'Tokens'
         'Text')
       Properties.OnEditValueChanged = cbCriteriaDisplayStylePropertiesEditValueChanged
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
       Style.TransparentBorder = False
-      Style.ButtonStyle = bts3D
-      Style.PopupBorderStyle = epbsFrame3D
       TabOrder = 5
       Text = 'Tokens'
-      Width = 122
+      Width = 128
     end
     inherited lgSetupTools: TdxLayoutGroup
       Visible = True
       SizeOptions.Width = 250
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liContent: TdxLayoutItem
       Parent = lgContent
       AlignHorz = ahClient
       AlignVert = avClient
@@ -273,7 +256,6 @@ inherited frmExcelStyleFiltering: TfrmExcelStyleFiltering
       Control = VerticalGrid
       ControlOptions.OriginalHeight = 276
       ControlOptions.OriginalWidth = 150
-      ControlOptions.ShowBorder = False
       Index = 0
     end
     object liNumericValuesPageType: TdxLayoutItem
@@ -324,14 +306,8 @@ inherited frmExcelStyleFiltering: TfrmExcelStyleFiltering
     object dxLayoutGroup1: TdxLayoutGroup
       Parent = lgSetupTools
       CaptionOptions.Text = 'Filter Popup'
-      ButtonOptions.Buttons = <>
       ItemIndex = 1
       Index = 0
-    end
-  end
-  inherited dxFrameLayoutLookAndFeelList: TdxLayoutLookAndFeelList
-    inherited dxLayoutBoldItemCaption: TdxLayoutCxLookAndFeel
-      PixelsPerInch = 96
     end
   end
 end

@@ -16,7 +16,7 @@ uses
 type
   TfrmVerticalGridFindPanel = class(TVerticalGridFrame)
     VerticalGrid: TcxDBVerticalGrid;
-    dxLayoutItem1: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     VerticalGridRecId: TcxDBEditorRow;
     VerticalGridId: TcxDBEditorRow;
     VerticalGridParentId: TcxDBEditorRow;
@@ -96,7 +96,7 @@ implementation
 {$R *.dfm}
 
 uses
-  maindata, dxFrames, FrameIDs, uStrsConst;
+  MainData, dxFrames, FrameIDs, uStrsConst;
 
 { TfrmVerticalGridFindPanel }
 

@@ -67,6 +67,7 @@ inherited frmMain: TfrmMain
         Align = alClient
         TabOrder = 0
         LayoutLookAndFeel = dxLayoutSkinLookAndFeel1
+        RoundedMode = bTrue
         ExplicitWidth = 878
         ExplicitHeight = 516
         object grdEventsTable: TcxGrid
@@ -156,6 +157,7 @@ inherited frmMain: TfrmMain
           Top = 176
           Width = 649
           Height = 318
+          BorderStyle = cxcbsNone
           DateNavigator.RowCount = 2
           DateNavigator.ShowDatesContainingHolidaysInColor = True
           DateNavigator.Visible = False
@@ -1115,7 +1117,6 @@ inherited frmMain: TfrmMain
           Control = Scheduler
           ControlOptions.OriginalHeight = 175
           ControlOptions.OriginalWidth = 661
-          ControlOptions.ShowBorder = False
           Index = 2
         end
       end
@@ -3100,15 +3101,15 @@ inherited frmMain: TfrmMain
       ButtonStyle = bsChecked
       OnClick = OptionsClick
     end
-    object dxbtnMajorUnit: TdxBarCombo [123]
+    object dxbtnMajorUnit: TcxBarEditItem [123]
       Caption = 'Major Unit'
       Category = 5
       Hint = 'Major Unit'
       Visible = ivAlways
       OnChange = dxbtnMajorUnitChange
-      Text = 'Day'
-      ShowEditor = False
-      Items.Strings = (
+      PropertiesClassName = 'TcxComboBoxProperties'
+      Properties.DropDownListStyle = lsFixedList
+      Properties.Items.Strings = (
         'Day'
         'Week'
         'Month'
@@ -3116,15 +3117,15 @@ inherited frmMain: TfrmMain
         'Year')
       ItemIndex = 0
     end
-    object dxbtnMinorUnit: TdxBarCombo [124]
+    object dxbtnMinorUnit: TcxBarEditItem [124]
       Caption = 'Minor Unit'
       Category = 5
       Hint = 'Minor Unit'
       Visible = ivAlways
       OnChange = dxbtnMinorUnitChange
-      Text = 'Hour'
-      ShowEditor = False
-      Items.Strings = (
+      PropertiesClassName = 'TcxComboBoxProperties'
+      Properties.DropDownListStyle = lsFixedList
+      Properties.Items.Strings = (
         'Hour'
         'Day'
         'Month'

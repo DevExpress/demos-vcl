@@ -9,17 +9,17 @@ uses
   cxContainer, cxTextEdit, cxMaskEdit, cxDropDownEdit, cxLookAndFeels,
   cxLookAndFeelPainters, cxLabel, dxLayoutContainer, cxClasses, dxLayoutControl, dxLayoutControlAdapters,
   dxLayoutcxEditAdapters, cxCheckBox, dxToggleSwitch, dxScrollbarAnnotations, dxLayoutLookAndFeels,
-  cxFilter, cxGeometry, dxSkinsCore;
+  cxFilter, cxGeometry, dxSkinsCore, dxFramedControl, dxPanel;
 
 type
   TfrmVerticalGridRTTI = class(TVerticalGridFrame)
     dxLayoutSplitterItem1: TdxLayoutSplitterItem;
     dxLayoutItem2: TdxLayoutItem;
-    pnlControls: TPanel;
+    pnlControls: TdxPanel;
     Edit1: TEdit;
     Button1: TButton;
     Memo1: TMemo;
-    dxLayoutItem4: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     Inspector: TcxRTTIInspector;
     dxLayoutGroup1: TdxLayoutGroup;
     dxLayoutGroup2: TdxLayoutGroup;
@@ -43,7 +43,7 @@ type
 implementation
 
 uses
-  maindata, dxFrames, FrameIDs, uStrsConst, dxDPIAwareUtils, System.Math;
+  MainData, dxFrames, FrameIDs, uStrsConst, dxDPIAwareUtils, System.Math;
 
 {$R *.dfm}
 

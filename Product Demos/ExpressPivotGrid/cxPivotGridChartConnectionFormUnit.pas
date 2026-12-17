@@ -8,9 +8,9 @@ uses
   cxStyles, cxCustomPivotGrid, cxDBPivotGrid, cxControls,
   cxPivotGridChartConnection, cxGridCustomView, cxGridChartView,
   cxGridLevel, cxGrid, cxSplitter, cxLookAndFeelPainters, cxContainer,
-  cxEdit, cxGroupBox, cxTextEdit, cxMaskEdit, cxDropDownEdit, cxLabel,
+  cxEdit, cxTextEdit, cxMaskEdit, cxDropDownEdit, cxLabel,
   cxMemo, cxRichEdit, Vcl.StdCtrls, cxLookAndFeels, dxLayoutContainer, dxLayoutcxEditAdapters, dxLayoutLookAndFeels,
-  Vcl.ActnList, dxLayoutControl, System.Actions, dxBarBuiltInMenu;
+  Vcl.ActnList, dxLayoutControl, System.Actions, dxBarBuiltInMenu, dxFramedControl, dxPanel;
 
 type
   TfmPivotGridChartConnection = class(TcxPivotGridDemoUnitForm)
@@ -21,14 +21,14 @@ type
     Grid: TcxGrid;
     ChartView: TcxGridChartView;
     ChartConnection: TcxPivotGridChartConnection;
-    cxGroupBox2: TcxGroupBox;
+    pnlChartView: TdxPanel;
     Label1: TcxLabel;
     lblURL: TLabel;
     dxLayoutItem2: TdxLayoutItem;
     cbSourceData: TcxComboBox;
     dxLayoutItem3: TdxLayoutItem;
     cbSourceForCategories: TcxComboBox;
-    dxLayoutItem4: TdxLayoutItem;
+    liChartView: TdxLayoutItem;
     dxLayoutSplitterItem2: TdxLayoutSplitterItem;
     procedure cbSourceDataPropertiesChange(Sender: TObject);
     procedure lblURLClick(Sender: TObject);

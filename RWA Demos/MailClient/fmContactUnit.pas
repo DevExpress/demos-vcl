@@ -94,11 +94,6 @@ var
   AData: TDataSet;
 begin
   inherited;
-  if fmMailClientDemoMain.HasSkinPalette then
-  begin
-    dxBarManager1.LargeImages := ilLargeImagesSVG;
-    dxBarManager1.Images := ilSmallImagesSVG;
-  end;
   Editor := edNotes;
   AData := DM.clPersons;
   AData.First;

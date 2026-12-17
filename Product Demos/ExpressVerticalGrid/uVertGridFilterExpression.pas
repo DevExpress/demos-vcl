@@ -14,7 +14,7 @@ uses
 type
   TfrmFilterExpression = class(TVerticalGridFrame)
     VerticalGrid: TcxDBVerticalGrid;
-    dxLayoutItem1: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     VerticalGridRecId: TcxDBEditorRow;
     VerticalGridTrademark: TcxDBEditorRow;
     VerticalGridName: TcxDBEditorRow;
@@ -48,7 +48,7 @@ implementation
 {$R *.dfm}
 
 uses
-  maindata, FrameIDs, dxFrames, cxVariants, uStrsConst;
+  MainData, FrameIDs, dxFrames, cxVariants, uStrsConst;
 
 { TfrmFilterExpression }
 

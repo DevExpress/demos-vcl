@@ -73,18 +73,16 @@ inherited fmPivotGridChartConnection: TfmPivotGridChartConnection
       Text = 'Row'
       Width = 126
     end
-    object cxGroupBox2: TcxGroupBox [3]
+    object pnlChartView: TdxPanel [3]
       Left = 10
       Top = 197
-      PanelStyle.Active = True
       ParentBackground = False
       ParentColor = False
-      Style.Color = clBtnFace
-      Style.Edges = []
-      Style.TransparentBorder = False
+      Color = clBtnFace
       TabOrder = 3
       Height = 281
       Width = 787
+      Frame.Visible = False
       object lblURL: TLabel
         Left = 2
         Top = 268
@@ -122,6 +120,7 @@ inherited fmPivotGridChartConnection: TfmPivotGridChartConnection
         Top = 2
         Width = 783
         Height = 236
+        BorderStyle = cxcbsNone
         Align = alClient
         TabOrder = 0
         ExplicitWidth = 781
@@ -173,16 +172,15 @@ inherited fmPivotGridChartConnection: TfmPivotGridChartConnection
       ControlOptions.ShowBorder = False
       Index = 1
     end
-    object dxLayoutItem4: TdxLayoutItem
+    object liChartView: TdxLayoutItem
       Parent = lgMainGroup
       AlignVert = avBottom
-      CaptionOptions.Text = 'cxGroupBox1'
+      CaptionOptions.Text = 'Chart View'
       CaptionOptions.Visible = False
-      Control = cxGroupBox2
+      Control = pnlChartView
       ControlOptions.AutoColor = True
       ControlOptions.OriginalHeight = 281
       ControlOptions.OriginalWidth = 185
-      ControlOptions.ShowBorder = False
       Index = 2
     end
     object dxLayoutSplitterItem2: TdxLayoutSplitterItem

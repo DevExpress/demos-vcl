@@ -15,8 +15,8 @@ type
   TfrmCustomFrame = class(TFrame, IcxLookAndFeelNotificationListener)
     plTop: TPanel;
     pnlSeparator: TPanel;
-    lcDescriptionGroup_Root: TdxLayoutGroup;
-    lcDescription: TdxLayoutControl;
+    lcRichEditControlGroup_Root: TdxLayoutGroup;
+    lcRichEditControl: TdxLayoutControl;
     lblDescription: TdxLayoutLabeledItem;
     dxFrameLayoutLookAndFeelList: TdxLayoutLookAndFeelList;
     dxLayoutSkinLookAndFeelDescription: TdxLayoutSkinLookAndFeel;

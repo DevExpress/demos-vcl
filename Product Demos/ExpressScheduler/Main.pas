@@ -5,10 +5,8 @@
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
+  System.UITypes, System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils,
+  System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
   Vcl.Dialogs, dxDemoBaseMainForm, cxGraphics, cxControls, cxLookAndFeels,
   cxLookAndFeelPainters, dxRibbonSkins, cxContainer, cxEdit, dxPSGlbl, dxPSUtl,
   dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
@@ -40,7 +38,7 @@ uses
   cxDataControllerConditionalFormattingRulesManagerDialog, 
   cxTL, cxInplaceContainer, cxSchedulerWebServiceStorage,
   dxAuthorizationAgents, System.Generics.Collections, dxDateRanges, dxScrollbarAnnotations, cxTLdxBarBuiltInMenu,
-  System.Actions, System.ImageList, dxShellDialogs, cxGeometry, dxFramedControl, dxPanel;
+  System.Actions, System.ImageList, dxShellDialogs, cxGeometry, dxFramedControl, dxPanel, cxBarEditItem;
 
 type
   { TcxDialogStylesMenuController }
@@ -254,8 +252,8 @@ type
     dxbtnTimeGridWorkTimeOnly: TdxBarButton;
     dxbtnWorkDaysOnly: TdxBarButton;
     dxbtnAllDayEventsOnly: TdxBarButton;
-    dxbtnMajorUnit: TdxBarCombo;
-    dxbtnMinorUnit: TdxBarCombo;
+    dxbtnMajorUnit: TcxBarEditItem;
+    dxbtnMinorUnit: TcxBarEditItem;
     dxbtnDayHeader: TdxBarButton;
     dxbtnShowEvents: TdxBarButton;
     dxBarSubItem3: TdxBarSubItem;
@@ -2398,7 +2396,7 @@ procedure TfrmMain.dxbtnMajorUnitChange(Sender: TObject);
 const
   AUnits: array[0..4] of TcxSchedulerTimeGridScaleUnit = (suDay, suWeek, suMonth, suQuarter, suYear);
 begin
-  Scheduler.ViewTimeGrid.Scales.MajorUnit := AUnits[(Sender as TdxBarCombo).ItemIndex];
+  Scheduler.ViewTimeGrid.Scales.MajorUnit := AUnits[(Sender as TcxBarEditItem).ItemIndex];
   SyncScales;
 end;
 
@@ -2406,7 +2404,7 @@ procedure TfrmMain.dxbtnMinorUnitChange(Sender: TObject);
 const
   AUnits: array[0..3] of TcxSchedulerTimeGridScaleUnit = (suHour, suDay, suMonth, suQuarter);
 begin
-  Scheduler.ViewTimeGrid.Scales.MinorUnit := AUnits[(Sender as TdxBarCombo).ItemIndex];
+  Scheduler.ViewTimeGrid.Scales.MinorUnit := AUnits[(Sender as TcxBarEditItem).ItemIndex];
   SyncScales;
 end;
 

@@ -71,11 +71,7 @@ type
     function GetReportLinkClass: TdxReportLinkClass;
     procedure PrepareLink(AReportLink: TBasedxReportLink); virtual;
 
-  {$IFDEF DELPHIBERLIN}
     procedure ChangeScale(M, D: Integer; isDpiChange: Boolean); override; final;
-  {$ELSE}
-    procedure ChangeScale(M, D: Integer); overload; override; final;
-  {$ENDIF}
     procedure ChangeScaleEx(M, D: Integer; isDpiChange: Boolean); virtual;
 
     property ActualTouchMode: Boolean read GetActualTouchMode;
@@ -412,21 +408,14 @@ begin
   liDescription.Visible := not AValue and (liDescription.Caption <> '');
 end;
 
-{$IFDEF DELPHIBERLIN}
 procedure TdxCustomDemoFrame.ChangeScale(M, D: Integer; isDpiChange: Boolean);
 begin
   ChangeScaleEx(M, D, isDpiChange);
 end;
-{$ELSE}
-procedure TdxCustomDemoFrame.ChangeScale(M, D: Integer);
-begin
-  ChangeScaleEx(M, D, False);
-end;
-{$ENDIF}
 
 procedure TdxCustomDemoFrame.ChangeScaleEx(M, D: Integer; isDpiChange: Boolean);
 begin
-  inherited ChangeScale(M, D{$IFDEF DELPHIBERLIN}, isDpiChange{$ENDIF});
+  inherited ChangeScale(M, D, isDpiChange);
 end;
 
 end.

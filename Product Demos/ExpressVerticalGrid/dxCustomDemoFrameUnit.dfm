@@ -18,6 +18,7 @@ object dxCustomDemoFrame: TdxCustomDemoFrame
     Height = 305
     Align = alClient
     TabOrder = 0
+    RoundedMode = bTrue
     object lcFrameGroup_Root: TdxLayoutGroup
       AlignHorz = ahClient
       AlignVert = avClient

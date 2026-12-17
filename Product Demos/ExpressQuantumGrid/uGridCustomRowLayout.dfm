@@ -8,15 +8,12 @@ inherited frmGridCustomRowLayout: TfrmGridCustomRowLayout
       object MasterTableView: TcxGridDBTableView
         OnMouseLeave = MasterTableViewMouseLeave
         OnMouseMove = MasterTableViewMouseMove
-        Navigator.Buttons.CustomButtons = <>
         FilterBox.CriteriaDisplayStyle = fcdsTokens
         FindPanel.DisplayMode = fpdmManual
         FindPanel.Location = fplGroupByBox
-        ScrollbarAnnotations.CustomAnnotations = <>
         OnCellClick = MasterTableViewCellClick
         OnInitEdit = MasterTableViewInitEdit
         DataController.DataSource = dmMain.dsEmployeesDev
-        DataController.Summary.DefaultGroupSummaryItems = <>
         DataController.Summary.FooterSummaryItems = <
           item
             Format = 'Min Age =  # years'
@@ -90,10 +87,10 @@ inherited frmGridCustomRowLayout: TfrmGridCustomRowLayout
         end
         object MasterTableViewWorked: TcxGridDBColumn
           Caption = 'Worked'
+          DataBinding.ValueType = 'String'
           DataBinding.Expression = 
             #1'CONCATENATE([Title],", employed ",INT(YEARFRAC(TODAY(),[Hire Da' +
             'te]))," years")'
-          DataBinding.ValueType = 'String'
           Visible = False
           OnCustomDrawCell = MasterTableViewDrawText
           Options.Editing = False
@@ -172,8 +169,8 @@ inherited frmGridCustomRowLayout: TfrmGridCustomRowLayout
         end
         object MasterTableViewPerson: TcxGridDBColumn
           Caption = 'Person'
-          DataBinding.Expression = #1'CONCATENATE([Prefix],". ",[First Name]," ",[Last Name])'
           DataBinding.ValueType = 'String'
+          DataBinding.Expression = #1'CONCATENATE([Prefix],". ",[First Name]," ",[Last Name])'
           OnCustomDrawCell = MasterTableViewDrawText
           Options.Editing = False
           Options.Focusing = False
@@ -185,8 +182,8 @@ inherited frmGridCustomRowLayout: TfrmGridCustomRowLayout
         end
         object MasterTableViewAge: TcxGridDBColumn
           Caption = 'Age'
-          DataBinding.Expression = #1'INT(YEARFRAC(TODAY(),[Birth Date]))'
           DataBinding.ValueType = 'Integer'
+          DataBinding.Expression = #1'INT(YEARFRAC(TODAY(),[Birth Date]))'
           VisibleForEditForm = bFalse
           VisibleForRowLayout = bFalse
           Width = 100
@@ -616,15 +613,10 @@ inherited frmGridCustomRowLayout: TfrmGridCustomRowLayout
         end
       end
       object DetailTableView: TcxGridDBTableView
-        Navigator.Buttons.CustomButtons = <>
-        ScrollbarAnnotations.CustomAnnotations = <>
         DataController.DataSource = dmMain.dsTasksDev
         DataController.DetailKeyFieldNames = 'AssignedEmployeeId'
         DataController.KeyFieldNames = 'Id'
         DataController.MasterKeyFieldNames = 'Id'
-        DataController.Summary.DefaultGroupSummaryItems = <>
-        DataController.Summary.FooterSummaryItems = <>
-        DataController.Summary.SummaryGroups = <>
         OptionsView.ColumnAutoWidth = True
         OptionsView.GroupByBox = False
         OptionsView.Indicator = True
@@ -680,12 +672,14 @@ inherited frmGridCustomRowLayout: TfrmGridCustomRowLayout
       ExplicitWidth = 241
       Width = 241
       inherited lcFrame: TdxLayoutControl
-        Width = 239
-        ExplicitWidth = 239
+        Width = 237
+        ExplicitLeft = 2
+        ExplicitTop = 18
+        ExplicitWidth = 237
         object btnCustomize: TcxButton [0]
           Left = 10
           Top = 60
-          Width = 219
+          Width = 217
           Height = 25
           Caption = 'Customize Row Layout...'
           TabOrder = 1
@@ -694,7 +688,7 @@ inherited frmGridCustomRowLayout: TfrmGridCustomRowLayout
         object btnCustomizeEditForm: TcxButton [1]
           Left = 10
           Top = 91
-          Width = 219
+          Width = 217
           Height = 25
           Caption = 'Customize Edit Form...'
           TabOrder = 2
@@ -708,15 +702,11 @@ inherited frmGridCustomRowLayout: TfrmGridCustomRowLayout
             'Row'
             'Cell')
           Properties.OnEditValueChanged = cbSelectionModePropertiesEditValueChanged
-          Style.BorderColor = clWindowFrame
-          Style.BorderStyle = ebs3D
           Style.HotTrack = False
           Style.TransparentBorder = False
-          Style.ButtonStyle = bts3D
-          Style.PopupBorderStyle = epbsFrame3D
           TabOrder = 0
           Text = 'Cell'
-          Width = 138
+          Width = 136
         end
         object liCustomizeLayout: TdxLayoutItem
           Parent = lgSetupTools

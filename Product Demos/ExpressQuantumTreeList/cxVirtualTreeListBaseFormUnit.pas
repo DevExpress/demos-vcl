@@ -19,7 +19,7 @@ const
 type
   TcxVirtualTreeListDemoUnitForm = class(TcxCustomTreeListDemoUnitForm)
     acSmartLoadMode: TAction;
-    dxLayoutItem1: TdxLayoutItem;
+    liTreeList: TdxLayoutItem;
     cxVirtualTreeList: TcxVirtualTreeList;
     clnID: TcxTreeListColumn;
     clnName: TcxTreeListColumn;

@@ -5,10 +5,7 @@ unit uPDFViewer;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  dxSkinsdxRibbonPainter, System.SysUtils, dxMessageDialog,
+  System.UITypes, dxSkinsdxRibbonPainter, System.SysUtils, dxMessageDialog,
   dxSkinsCore, dxSkinsForm, dxSkinsdxBarPainter, dxSkinscxPCPainter, dxPDFViewer,
   Winapi.Windows, dxRibbonCustomizationForm, dxRibbonSkins, cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters,
   cxTextEdit, cxSpinEdit, Vcl.ImgList, Vcl.Controls, dxPDFViewerActions, System.Classes, Vcl.ActnList, dxActions, cxShellBrowserDialog,
@@ -87,7 +84,6 @@ type
     btnAbout: TdxBarLargeButton;
     lbExportToTIFF: TdxBarLargeButton;
     lbExportToPNG: TdxBarLargeButton;
-    cxLookAndFeelController1: TcxLookAndFeelController;
     actExit: TAction;
     dxBarExit1: TdxBarLargeButton;
     dxBarInfo: TdxBar;
@@ -176,6 +172,9 @@ type
     dxBarLargeButton7: TdxBarLargeButton;
     acAllowEdit: TAction;
     dxBarLargeButton8: TdxBarLargeButton;
+    lcPDFViewerGroup_Root: TdxLayoutGroup;
+    lcPDFViewer: TdxLayoutControl;
+    liPDFViewer: TdxLayoutItem;
     procedure FormCreate(Sender: TObject);
     procedure bseActivePageChange(Sender: TObject);
     procedure dxPDFViewer1ZoomFactorChanged(Sender: TObject);

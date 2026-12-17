@@ -175,7 +175,7 @@ inherited frmVertGridStyles: TfrmVertGridStyles
       Visible = True
       SizeOptions.SizableHorz = False
     end
-    inherited dxLayoutItem1: TdxLayoutItem
+    inherited liContent: TdxLayoutItem
       CaptionOptions.Text = 'cxDBVerticalGrid'
       CaptionOptions.Visible = False
     end
@@ -237,11 +237,6 @@ inherited frmVertGridStyles: TfrmVertGridStyles
       SizeOptions.Width = 10
       CaptionOptions.Text = 'Empty Space Item'
       Index = 6
-    end
-  end
-  inherited dxFrameLayoutLookAndFeelList: TdxLayoutLookAndFeelList
-    inherited dxLayoutBoldItemCaption: TdxLayoutCxLookAndFeel
-      PixelsPerInch = 96
     end
   end
   object StyleRepository: TcxStyleRepository

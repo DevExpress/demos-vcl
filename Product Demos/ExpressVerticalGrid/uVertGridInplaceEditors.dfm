@@ -9,10 +9,10 @@ inherited frmVertGridInplaceEditors: TfrmVertGridInplaceEditors
     ExplicitWidth = 639
     ExplicitHeight = 395
     object VerticalGrid: TcxVerticalGrid [0]
-      Left = 10
-      Top = 10
-      Width = 405
-      Height = 337
+      Left = 7
+      Top = 7
+      Width = 407
+      Height = 343
       OptionsView.AutoScaleBands = False
       OptionsView.RowHeaderWidth = 156
       OptionsView.ValueWidth = 240
@@ -294,7 +294,7 @@ inherited frmVertGridInplaceEditors: TfrmVertGridInplaceEditors
         Version = 1
       end
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liContent: TdxLayoutItem
       Parent = lgContent
       AlignHorz = ahClient
       AlignVert = avClient
@@ -302,7 +302,6 @@ inherited frmVertGridInplaceEditors: TfrmVertGridInplaceEditors
       Control = VerticalGrid
       ControlOptions.OriginalHeight = 633
       ControlOptions.OriginalWidth = 150
-      ControlOptions.ShowBorder = False
       Index = 0
     end
   end

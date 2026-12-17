@@ -95,7 +95,6 @@ type
     FontDialog: TFontDialog;
     dxBarPopupMenu: TdxRibbonPopupMenu;
     dxBarGroup1: TdxBarGroup;
-    ilStatusBarImages: TImageList;
     dxStatusBar: TdxRibbonStatusBar;
     FindDialog: TFindDialog;
     ReplaceDialog: TReplaceDialog;
@@ -107,9 +106,6 @@ type
     tbClipboard: TdxBar;
     tbEditing: TdxBar;
     tbParagraph: TdxBar;
-    BarManagerBar11: TdxBar;
-    cxLargeImages: TcxImageList;
-    cxSmallImages: TcxImageList;
     BarManagerBar6: TdxBar;
     BarManagerBar13: TdxBar;
     btnLineNumber: TdxBarButton;
@@ -710,11 +706,6 @@ var
 
 begin
   FMailID := -1;
-  if fmMailClientDemoMain.HasSkinPalette then
-  begin
-    BarManager.LargeImages := ilLargeImagesSVG;
-    BarManager.Images := ilSmallImagesSVG;
-  end;
 
   OpenDialog.Filter := RTFFilter;
   OpenDialog.InitialDir := ExtractFilePath(ParamStr(0));

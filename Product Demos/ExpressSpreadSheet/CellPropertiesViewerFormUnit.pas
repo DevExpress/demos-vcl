@@ -5,10 +5,8 @@ unit CellPropertiesViewerFormUnit;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
+  System.UITypes, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants,
+  System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
   Vcl.Dialogs, dxSpreadSheetBaseFormUnit, cxGraphics, cxControls, cxLookAndFeels,
   cxLookAndFeelPainters, dxSpreadSheetCore, dxSpreadSheetFormulas,
   dxSpreadSheetFunctions, dxSpreadSheetGraphics, dxSpreadSheetClasses,

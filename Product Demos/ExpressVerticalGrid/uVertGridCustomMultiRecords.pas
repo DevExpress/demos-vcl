@@ -13,7 +13,7 @@ uses
 
 type
   TfrmCustomVertGridMultiRecords = class(TVerticalGridFrame)
-    dxLayoutItem1: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     cxDBVerticalGrid: TcxDBVerticalGrid;
     cxDBVerticalGridID: TcxDBMultiEditorRow;
     fldTrademark: TcxDBEditorRow;
@@ -40,7 +40,7 @@ type
 implementation
 
 uses
-  maindata;
+  MainData;
 
 {$R *.dfm}
 

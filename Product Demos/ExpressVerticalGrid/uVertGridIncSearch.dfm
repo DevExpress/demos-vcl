@@ -5,12 +5,12 @@ inherited frmVerticalGridIncSearch: TfrmVerticalGridIncSearch
       Top = 10
       Width = 217
       Height = 230
+      BorderStyle = cxcbsNone
       LayoutStyle = lsMultiRecordView
       OptionsView.RowHeaderWidth = 162
       OptionsView.ValueWidth = 221
       OptionsBehavior.IncSearch = True
       OptionsBehavior.IncSearchItem = VerticalGridBIRTHNAME
-      Navigator.Buttons.CustomButtons = <>
       ScrollbarAnnotations.CustomAnnotations = <>
       TabOrder = 0
       OnKeyDown = VerticalGridKeyDown
@@ -69,7 +69,7 @@ inherited frmVerticalGridIncSearch: TfrmVerticalGridIncSearch
         Version = 1
       end
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liContent: TdxLayoutItem
       Parent = lgContent
       AlignHorz = ahClient
       AlignVert = avClient
@@ -77,7 +77,6 @@ inherited frmVerticalGridIncSearch: TfrmVerticalGridIncSearch
       Control = VerticalGrid
       ControlOptions.OriginalHeight = 665
       ControlOptions.OriginalWidth = 150
-      ControlOptions.ShowBorder = False
       Index = 0
     end
   end

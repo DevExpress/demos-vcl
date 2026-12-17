@@ -17,6 +17,7 @@ uses
   dxSplashForms,
   Winapi.Windows,
   dxSkinsDefaultPainters,
+  dxSplashUnit in '..\Common\dxSplashUnit.pas',
   dxBackend.Utils.EdgeBrowserAdapter,
   uMainForm in 'uMainForm.pas' {MainForm},
   uDemoDataModule in 'Data\uDemoDataModule.pas' {DemoDataModule: TDataModule},
@@ -42,7 +43,6 @@ uses
 {$R *.res}
 {$R ReportsFeaturesIcon.res}
 {$R ..\Common\dxDPIAwareManifestPM2.res}
-{$R '..\Common\Demo_dxSplashResource.res'}
 
 function GetPlatformInstallPath(const ABDSVersion: string): string;
 const
@@ -140,9 +140,6 @@ begin
   Application.Title := 'ExpressDashboards Features Demo';
   Application.Initialize;
   Application.MainFormOnTaskbar := True;
-  TdxSkinsUserSkinLoader.LoadUserSkin(GetSkinResFileName, 'WXI');
-  var ASplashForm := TdxSplashFormManager.SplashForm;
-  ASplashForm.Show;
   Application.CreateForm(TDemoDataModule, DemoDataModule);
   Application.CreateForm(TSalesDataModule, SalesDataModule);
   Application.CreateForm(TCustomerSupportDataModule, CustomerSupportDataModule);
@@ -153,7 +150,7 @@ begin
 
     Application.CreateForm(TMainForm, MainForm);
 
-    TdxBackend.Instance.Start;
+    TdxBackend.Start;
     MainForm.dxDashboardControl1.Active := True;
     while not MainForm.dxDashboardControl1.BrowserDisplayed do
     begin
@@ -164,7 +161,6 @@ begin
     MainForm.UpdateBaseMenuOptions;
 
   except
-    ASplashForm.Hide;
     Application.HandleException(nil);
     Cleanup;
     Exit;

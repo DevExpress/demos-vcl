@@ -5,9 +5,7 @@ unit uExportToFileDialog;
 interface
 
 uses
-{$IFDEF DELPHI16}
   System.UITypes,
-{$ENDIF}
 {$IFDEF EXPRESSSKINS}
   dxSkinsCore, dxSkinsForm, dxSkinsdxBarPainter, dxSkinscxPCPainter,
 {$ENDIF}

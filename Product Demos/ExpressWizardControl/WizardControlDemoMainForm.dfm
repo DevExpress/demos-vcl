@@ -34,8 +34,6 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
     InfoPanel.Hyperlink = 'http://www.devexpress.com'
     OnButtonClick = wcMainButtonClick
     OnPageChanging = wcMainPageChanging
-    ExplicitWidth = 596
-    ExplicitHeight = 432
     object wcpWelcomePage: TdxWizardControlPage
       Header.Description = ' '
       Header.Title = 'Welcome'
@@ -48,9 +46,7 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
         ParentBackground = True
         TabOrder = 0
         AutoSize = True
-        LayoutLookAndFeel = dxLayoutStandardLookAndFeel
-        ExplicitWidth = 574
-        ExplicitHeight = 296
+        ExplicitHeight = 297
         object lbWelcomeText: TcxLabel
           Left = 11
           Top = 11
@@ -142,16 +138,12 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
         ParentBackground = True
         TabOrder = 0
         AutoSize = True
-        LayoutLookAndFeel = dxLayoutStandardLookAndFeel
-        ExplicitWidth = 574
-        ExplicitHeight = 296
+        ExplicitHeight = 297
         object mmEULA: TcxMemo
           Left = 11
           Top = 11
           Properties.ReadOnly = True
           Properties.ScrollBars = ssVertical
-          Style.BorderColor = clWindowFrame
-          Style.BorderStyle = ebs3D
           Style.HotTrack = False
           Style.TransparentBorder = True
           TabOrder = 0
@@ -162,8 +154,6 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
           Left = 11
           Top = 269
           Caption = 'I accept this EULA'
-          Style.BorderColor = clWindowFrame
-          Style.BorderStyle = ebs3D
           Style.HotTrack = False
           Style.TransparentBorder = False
           TabOrder = 1
@@ -215,19 +205,17 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
         ParentBackground = True
         TabOrder = 0
         AutoSize = True
-        LayoutLookAndFeel = dxLayoutStandardLookAndFeel
-        ExplicitWidth = 574
-        ExplicitHeight = 296
+        ExplicitHeight = 297
         DesignSize = (
           578
-          297)
+          299)
         object rbModify: TcxRadioButton
           Left = 71
           Top = 11
           Anchors = [akLeft]
           Caption = 'Modify'
           Checked = True
-          Color = clBtnFace
+          Color = 4473924
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -11
@@ -239,6 +227,7 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
           TabStop = True
           OnClick = rbModifyClick
           AutoSize = True
+          ParentBackground = False
           Transparent = True
         end
         object rbRepair: TcxRadioButton
@@ -277,6 +266,7 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
           TabOrder = 4
           OnClick = rbModifyClick
           AutoSize = True
+          ParentBackground = False
           Transparent = True
         end
         object lbModifyDescription: TcxLabel
@@ -419,9 +409,7 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
         ParentBackground = True
         TabOrder = 0
         AutoSize = True
-        LayoutLookAndFeel = dxLayoutStandardLookAndFeel
-        ExplicitWidth = 574
-        ExplicitHeight = 296
+        ExplicitHeight = 297
         object clbPlatforms: TcxCheckListBox
           Left = 11
           Top = 11
@@ -464,8 +452,6 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
             item
               Text = 'RAD Studio 10.2 Tokyo'
             end>
-          Style.BorderColor = clWindowFrame
-          Style.BorderStyle = cbs3D
           TabOrder = 0
           OnClickCheck = clbPlatformsClickCheck
         end
@@ -474,8 +460,6 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
           Top = 238
           Caption = 'Install for all users'
           State = cbsChecked
-          Style.BorderColor = clWindowFrame
-          Style.BorderStyle = ebs3D
           Style.HotTrack = False
           TabOrder = 1
           Transparent = True
@@ -485,8 +469,6 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
           Top = 265
           Caption = 'Install help'
           State = cbsChecked
-          Style.BorderColor = clWindowFrame
-          Style.BorderStyle = ebs3D
           Style.HotTrack = False
           TabOrder = 2
           Transparent = True
@@ -548,9 +530,7 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
         ParentBackground = True
         TabOrder = 0
         AutoSize = True
-        LayoutLookAndFeel = dxLayoutStandardLookAndFeel
-        ExplicitWidth = 574
-        ExplicitHeight = 296
+        ExplicitHeight = 297
         object sbcPath: TdxShellBreadcrumbEdit
           Left = 11
           Top = 11
@@ -572,8 +552,6 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
           ReadOnly = True
           RightClickSelect = True
           Root.BrowseFolder = bfDrives
-          Style.BorderColor = clWindowFrame
-          Style.BorderStyle = cbs3D
           TabOrder = 1
         end
         object lcPathPageGroup_Root: TdxLayoutGroup
@@ -624,9 +602,7 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
         Align = alClient
         ParentBackground = True
         TabOrder = 0
-        LayoutLookAndFeel = dxLayoutStandardLookAndFeel
-        ExplicitWidth = 574
-        ExplicitHeight = 296
+        ExplicitHeight = 297
         object lbActionTitle: TcxLabel
           Left = 11
           Top = 71
@@ -740,9 +716,7 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
         Align = alClient
         ParentBackground = True
         TabOrder = 0
-        LayoutLookAndFeel = dxLayoutStandardLookAndFeel
-        ExplicitWidth = 574
-        ExplicitHeight = 296
+        ExplicitHeight = 297
         object isFeatures: TdxImageSlider
           Left = 11
           Top = 11
@@ -761,8 +735,6 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
           Left = 11
           Top = 265
           Properties.PeakValue = 15.000000000000000000
-          Style.BorderColor = clWindowFrame
-          Style.BorderStyle = ebs3D
           TabOrder = 2
           Width = 556
         end
@@ -831,9 +803,7 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
         ParentBackground = True
         TabOrder = 0
         AutoSize = True
-        LayoutLookAndFeel = dxLayoutStandardLookAndFeel
-        ExplicitWidth = 574
-        ExplicitHeight = 296
+        ExplicitHeight = 297
         object lbFinishText: TcxLabel
           Left = 11
           Top = 170
@@ -14639,10 +14609,6 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
         94E80DFC7FA2DF75FA8599D41A0000000049454E44AE426082}
     end
   end
-  object LookAndFeelController: TcxLookAndFeelController
-    Left = 437
-    Top = 4
-  end
   object tmFeaturesSlider: TTimer
     Enabled = False
     Interval = 4000
@@ -15801,14 +15767,5 @@ object frmWizardControlDemoMain: TfrmWizardControlDemoMain
         1CF6240937080E5500FF0F4082C364AA839F950000000049454E44AE426082}
     end
   end
-  object dxLayoutLookAndFeelList: TdxLayoutLookAndFeelList
-    Left = 405
-    Top = 4
-    object dxLayoutStandardLookAndFeel: TdxLayoutStandardLookAndFeel
-      PixelsPerInch = 96
-    end
-    object dxLayoutCxLookAndFeel: TdxLayoutCxLookAndFeel
-      PixelsPerInch = 96
-    end
   end
 end

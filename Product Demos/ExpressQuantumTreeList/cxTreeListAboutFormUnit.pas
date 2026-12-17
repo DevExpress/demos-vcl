@@ -11,7 +11,7 @@ uses
 
 type
   TfrmAbout = class(TcxCustomTreeListDemoUnitForm)
-    dxLayoutItem1: TdxLayoutItem;
+    liAbout: TdxLayoutItem;
     reAbout: TcxRichEdit;
   private
     { Private declarations }

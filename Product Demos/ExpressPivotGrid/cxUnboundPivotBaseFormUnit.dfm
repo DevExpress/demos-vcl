@@ -8,6 +8,7 @@ inherited cxUnboundPivotGridDemoUnitForm: TcxUnboundPivotGridDemoUnitForm
       Top = 10
       Width = 587
       Height = 346
+      BorderStyle = cxcbsNone
       Groups = <>
       PopupMenus.FieldHeaderMenu.Items = [fpmiHide, fpmiOrder, fpmiFieldList, fpmiSummaryType]
       TabOrder = 0
@@ -22,14 +23,13 @@ inherited cxUnboundPivotGridDemoUnitForm: TcxUnboundPivotGridDemoUnitForm
     inherited dxLayoutSplitterItem1: TdxLayoutSplitterItem
       Index = 0
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liPivotGrid: TdxLayoutItem
       Parent = lgMainGroup
       AlignHorz = ahClient
       AlignVert = avClient
       Control = UnboundPivot
       ControlOptions.OriginalHeight = 404
       ControlOptions.OriginalWidth = 300
-      ControlOptions.ShowBorder = False
       Index = 0
     end
   end

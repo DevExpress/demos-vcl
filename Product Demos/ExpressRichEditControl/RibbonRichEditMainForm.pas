@@ -5,10 +5,7 @@ interface
 {$I cxVer.Inc}
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  Winapi.Windows, Vcl.Dialogs, System.Classes, Vcl.ActnList, Vcl.ImgList, Vcl.Controls, Vcl.Menus, Vcl.StdCtrls,
+  System.UITypes, Winapi.Windows, Vcl.Dialogs, System.Classes, Vcl.ActnList, Vcl.ImgList, Vcl.Controls, Vcl.Menus, Vcl.StdCtrls,
   dxDemoBaseMainForm, dxRibbonCustomizationForm, dxRibbonSkins, cxGraphics,
   cxControls, cxLookAndFeels, cxLookAndFeelPainters, cxContainer, cxEdit, dxCore,
   dxLayoutcxEditAdapters, dxPSGlbl, dxPSUtl, dxPSEngn, dxPrnPg, dxBkgnd, dxWrap,

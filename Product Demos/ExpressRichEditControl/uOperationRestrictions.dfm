@@ -235,7 +235,7 @@ inherited frmRichEditOperationRestrictions: TfrmRichEditOperationRestrictions
     ExplicitTop = 141
     ExplicitWidth = 986
   end
-  inherited lcDescription: TdxLayoutControl
+  inherited lcRichEditControl: TdxLayoutControl
     Top = 556
     Width = 986
     ExplicitTop = 556

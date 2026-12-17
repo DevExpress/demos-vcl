@@ -15,6 +15,6 @@ implementation
 {$R '..\Common\Demo_dxSplashResource.res'}
 
 initialization
-  TdxSplashFormManager.SplashForm.Show;
+  TdxSplashFormManager.SplashForm.ShowAtStartup;
 
 end.

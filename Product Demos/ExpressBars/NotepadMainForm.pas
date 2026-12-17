@@ -375,15 +375,19 @@ end;
 
 procedure TfrmNotepadMain.SetSkin(ASkinItem: TdxSkinChooserGalleryGroupItem);
 begin
-  if ASkinItem.SkinResName <> '' then
-  begin
-    dxSkinsUserSkinLoadFromFile(ASkinItem.SkinResName, ASkinItem.SkinName);
-    RootLookAndFeel.NativeStyle := False;
-    RootLookAndFeel.SkinName := sdxSkinsUserSkinName;
-  end
-  else
-    ASkinItem.ApplyToRootLookAndFeel;
-
+  RootLookAndFeel.BeginUpdate;
+  try
+    if ASkinItem.SkinResName <> '' then
+    begin
+      dxSkinsUserSkinLoadFromFile(ASkinItem.SkinResName, ASkinItem.SkinName);
+      RootLookAndFeel.NativeStyle := False;
+      RootLookAndFeel.SkinName := sdxSkinsUserSkinName;
+    end
+    else
+      ASkinItem.ApplyToRootLookAndFeel;
+  finally
+    RootLookAndFeel.EndUpdate;
+  end;
   UpdateSkinColorPaletteState;
 end;
 

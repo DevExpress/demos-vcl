@@ -11,7 +11,8 @@ uses
   dxRichEdit.Platform.Win.Control, cxLabel, Vcl.ExtCtrls, Data.DB, Datasnap.DBClient, cxStyles,
   cxCustomData, cxFilter, cxData, cxDataStorage, cxNavigator, cxDBData,
   cxGridLevel, cxGridCustomTableView, cxGridTableView, cxGridDBTableView,
-  cxClasses, cxGridCustomView, cxGrid, MidasLib;
+  cxClasses, cxGridCustomView, cxGrid, MidasLib,
+  dxLayoutContainer, dxLayoutLookAndFeels, dxLayoutControl;
 
 type
   TfrmRichEditMailMergeDataBase = class(TfrmRichEditFrame)
@@ -23,6 +24,8 @@ type
     tvEmployeesLastName: TcxGridDBColumn;
     tvEmployeesContactName: TcxGridDBColumn;
     GridLevel: TcxGridLevel;
+    liClient: TdxLayoutGroup;
+    liGrid: TdxLayoutItem;
     procedure RichEditControlMailMergeGetTargetDocument(Sender: TObject;
       const Args: TdxMailMergeGetTargetDocumentEventArgs);
   protected

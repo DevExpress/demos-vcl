@@ -13,7 +13,7 @@ uses
 
 type
   TcxDBTreeListDemoUnitForm = class(TcxCustomTreeListDemoUnitForm)
-    dxLayoutItem1: TdxLayoutItem;
+    liTreeList: TdxLayoutItem;
     tlDB: TcxDBTreeList;
   private
   protected

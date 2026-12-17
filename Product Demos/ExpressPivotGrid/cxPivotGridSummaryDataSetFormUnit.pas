@@ -28,7 +28,7 @@ type
     SummaryTableLevel: TcxGridLevel;
     SummaryChartLevel: TcxGridLevel;
     DrillDownTableLevel: TcxGridLevel;
-    dxLayoutItem2: TdxLayoutItem;
+    liSummaryGrid: TdxLayoutItem;
     dxLayoutSplitterItem2: TdxLayoutSplitterItem;
     procedure GridActiveTabChanged(Sender: TcxCustomGrid;
       ALevel: TcxGridLevel);

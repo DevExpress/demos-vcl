@@ -1,5 +1,7 @@
 unit dxFlowChartProductFlowDiagram;
 
+{$I cxVer.inc}
+
 interface
 
 uses
@@ -91,10 +93,7 @@ type
       Quantity: Integer;
     end;
 
-    TOrderList = class(TList<TOrder>)
-    public
-      constructor Create;
-    end;
+    TOrderList = class(TList<TOrder>);
 
     TProduct = record
     public
@@ -103,10 +102,7 @@ type
       Price: Single;
     end;
 
-    TProductList = class(TList<TProduct>)
-    public
-      constructor Create;
-    end;
+    TProductList = class(TList<TProduct>);
 
   strict private
     FCategoryList: TObjectDictionary<TCategory, TProductList>;
@@ -648,20 +644,6 @@ end;
 function TCustomer.ObjectType: TProductFlowObjectType;
 begin
   Result := otCustomer;
-end;
-
-{ TfrmFlowChartProductFlowDiagram.TOrderList }
-
-constructor TfrmFlowChartProductFlowDiagram.TOrderList.Create;
-begin
-  inherited Create{$IFDEF DELPHI12}(IComparer<TOrder>(TdxComparer<TOrder>.Default)){$ENDIF};
-end;
-
-{ TfrmFlowChartProductFlowDiagram.TProductList }
-
-constructor TfrmFlowChartProductFlowDiagram.TProductList.Create;
-begin
-  inherited Create{$IFDEF DELPHI12}(IComparer<TProduct>(TdxComparer<TProduct>.Default)){$ENDIF};
 end;
 
 initialization

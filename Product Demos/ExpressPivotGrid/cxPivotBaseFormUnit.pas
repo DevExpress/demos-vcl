@@ -11,7 +11,7 @@ uses
 
 type
   TcxPivotGridDemoUnitForm = class(TcxCustomPivotGridDemoUnitForm)
-    dxLayoutItem1: TdxLayoutItem;
+    liPivotGrid: TdxLayoutItem;
     DBPivotGrid: TcxDBPivotGrid;
     procedure DBPivotGridDblClick(Sender: TObject);
   protected

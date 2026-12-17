@@ -22,7 +22,7 @@ inherited frmAbout: TfrmAbout
       Height = 243
       Width = 773
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liAbout: TdxLayoutItem
       Parent = lgMainGroup
       AlignHorz = ahClient
       AlignVert = avClient

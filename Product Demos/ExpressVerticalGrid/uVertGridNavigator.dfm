@@ -128,7 +128,6 @@ inherited frmVertGridNavigator: TfrmVertGridNavigator
       Width = 270
       Height = 25
       Control = cxDBVerticalGrid
-      Buttons.CustomButtons = <>
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
@@ -139,11 +138,7 @@ inherited frmVertGridNavigator: TfrmVertGridNavigator
       AutoSize = False
       Properties.DropDownListStyle = lsFixedList
       Properties.OnEditValueChanged = cbvGridLayoutStylePropertiesEditValueChanged
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
-      Style.ButtonStyle = bts3D
-      Style.PopupBorderStyle = epbsFrame3D
       TabOrder = 1
       Height = 25
       Width = 150
@@ -160,7 +155,7 @@ inherited frmVertGridNavigator: TfrmVertGridNavigator
     inherited dxLayoutAutoCreatedGroup1: TdxLayoutAutoCreatedGroup
       Index = 2
     end
-    inherited dxLayoutItem1: TdxLayoutItem
+    inherited liContent: TdxLayoutItem
       CaptionOptions.Text = 'cxDBVerticalGrid'
       CaptionOptions.Visible = False
     end

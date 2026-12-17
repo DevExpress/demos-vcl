@@ -15,7 +15,7 @@ uses
 type
   TfrmExcelStyleFiltering = class(TVerticalGridFrame)
     VerticalGrid: TcxDBVerticalGrid;
-    dxLayoutItem1: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     VerticalGridRecId: TcxDBEditorRow;
     VerticalGridID: TcxDBEditorRow;
     VerticalGridTrademark: TcxDBEditorRow;
@@ -62,7 +62,7 @@ implementation
 {$R *.dfm}
 
 uses
-  maindata, dxFrames, FrameIDs, uStrsConst, dxFilterValueContainer, cxFilter, dxFilterBox;
+  MainData, dxFrames, FrameIDs, uStrsConst, dxFilterValueContainer, cxFilter, dxFilterBox;
 
 procedure TfrmExcelStyleFiltering.cbApplyChangesPropertiesEditValueChanged(Sender: TObject);
 begin

@@ -1,11 +1,11 @@
 inherited frmFilterExpression: TfrmFilterExpression
   inherited lcFrame: TdxLayoutControl
     object VerticalGrid: TcxDBVerticalGrid [0]
-      Left = 10
-      Top = 41
-      Width = 431
-      Height = 198
-      Align = alClient
+      Left = 6
+      Top = 6
+      Width = 221
+      Height = 255
+      BorderStyle = cxcbsNone
       FilterBox.Visible = fvNonEmpty
       LayoutStyle = lsMultiRecordView
       OptionsView.CellAutoHeight = True
@@ -15,7 +15,6 @@ inherited frmFilterExpression: TfrmFilterExpression
       OptionsView.ValueWidth = 170
       OptionsView.RecordsInterval = 2
       OptionsBehavior.RowFiltering = bTrue
-      Navigator.Buttons.CustomButtons = <>
       ScrollbarAnnotations.CustomAnnotations = <>
       TabOrder = 0
       DataController.DataSource = dmMain.dsCarOrdersAndDelivery
@@ -189,12 +188,10 @@ inherited frmFilterExpression: TfrmFilterExpression
       end
     end
     object cbExpressionEditing: TcxCheckBox [1]
-      Left = 10
-      Top = 10
+      Left = 255
+      Top = 37
       Caption = 'Editable Expressions'
       Properties.OnEditValueChanged = cbExpressionEditingPropertiesEditValueChanged
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
       Style.TransparentBorder = False
       TabOrder = 1
@@ -203,7 +200,7 @@ inherited frmFilterExpression: TfrmFilterExpression
     inherited lgSetupTools: TdxLayoutGroup
       Visible = True
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liContent: TdxLayoutItem
       Parent = lgContent
       AlignHorz = ahClient
       AlignVert = avClient
@@ -212,7 +209,6 @@ inherited frmFilterExpression: TfrmFilterExpression
       Control = VerticalGrid
       ControlOptions.OriginalHeight = 200
       ControlOptions.OriginalWidth = 150
-      ControlOptions.ShowBorder = False
       Index = 0
     end
     object dxLayoutItem2: TdxLayoutItem
@@ -220,7 +216,7 @@ inherited frmFilterExpression: TfrmFilterExpression
       CaptionOptions.Text = 'cxCheckBox1'
       CaptionOptions.Visible = False
       Control = cbExpressionEditing
-      ControlOptions.OriginalHeight = 17
+      ControlOptions.OriginalHeight = 21
       ControlOptions.OriginalWidth = 82
       ControlOptions.ShowBorder = False
       Index = 0
@@ -230,7 +226,13 @@ inherited frmFilterExpression: TfrmFilterExpression
     Left = 248
     Top = 240
     inherited dxLayoutBoldItemCaption: TdxLayoutCxLookAndFeel
-      PixelsPerInch = 96
+      ItemOptions.CaptionOptions.Font.Height = -88
+      Offsets.ControlOffsetHorz = 24
+      Offsets.ControlOffsetVert = 24
+      Offsets.ItemOffset = 32
+      Offsets.RootItemsAreaOffsetHorz = 56
+      Offsets.RootItemsAreaOffsetVert = 56
+      PixelsPerInch = 192
     end
   end
 end

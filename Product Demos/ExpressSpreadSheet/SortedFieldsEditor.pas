@@ -5,10 +5,7 @@ unit SortedFieldsEditor;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  System.UITypes, System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters, Vcl.Menus, dxLayoutControlAdapters,
   dxLayoutContainer, cxClasses, Vcl.StdCtrls, cxButtons, dxLayoutControl, dxSpreadSheetReportDesigner, Vcl.ImgList,
   cxContainer, cxEdit, cxListBox, System.Math, dxCore, cxGeometry, dxLayoutLookAndFeels, cxImageList, dxForms,

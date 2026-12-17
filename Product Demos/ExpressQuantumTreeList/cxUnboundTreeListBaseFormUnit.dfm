@@ -15,6 +15,7 @@ inherited cxUnboundTreeListDemoUnitForm: TcxUnboundTreeListDemoUnitForm
       Top = 10
       Width = 524
       Height = 397
+      BorderStyle = cxcbsNone
       Bands = <>
       Navigator.Buttons.CustomButtons = <>
       OptionsBehavior.ChangeDelay = 1000
@@ -24,14 +25,13 @@ inherited cxUnboundTreeListDemoUnitForm: TcxUnboundTreeListDemoUnitForm
     inherited lgTools: TdxLayoutGroup
       Visible = False
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liTreeList: TdxLayoutItem
       Parent = lgMainGroup
       AlignHorz = ahClient
       AlignVert = avClient
       Control = tlUnbound
       ControlOptions.OriginalHeight = 444
       ControlOptions.OriginalWidth = 250
-      ControlOptions.ShowBorder = False
       Index = 0
     end
   end

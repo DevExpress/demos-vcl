@@ -1,14 +1,19 @@
 inherited frmVertGridInplaceEditorsValidation: TfrmVertGridInplaceEditorsValidation
   Width = 814
   Height = 507
+  ExplicitWidth = 814
+  ExplicitHeight = 507
   inherited lcFrame: TdxLayoutControl
     Width = 814
     Height = 507
+    ExplicitWidth = 814
+    ExplicitHeight = 507
     object VerticalGrid: TcxDBVerticalGrid [0]
-      Left = 10
-      Top = 10
-      Width = 581
-      Height = 449
+      Left = 7
+      Top = 7
+      Width = 582
+      Height = 455
+      BorderStyle = cxcbsNone
       LayoutStyle = lsMultiRecordView
       OptionsView.RowHeaderWidth = 144
       ScrollbarAnnotations.CustomAnnotations = <>
@@ -79,14 +84,13 @@ inherited frmVertGridInplaceEditorsValidation: TfrmVertGridInplaceEditorsValidat
       CaptionOptions.Text = 'Validation Options'
       Visible = True
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liContent: TdxLayoutItem
       Parent = lgContent
       AlignHorz = ahClient
       AlignVert = avClient
       Control = VerticalGrid
       ControlOptions.OriginalHeight = 568
       ControlOptions.OriginalWidth = 150
-      ControlOptions.ShowBorder = False
       Index = 0
     end
     object cbValidationRaiseException: TdxLayoutCheckBoxItem
@@ -109,11 +113,6 @@ inherited frmVertGridInplaceEditorsValidation: TfrmVertGridInplaceEditorsValidat
       SizeOptions.Width = 176
       Action = acValidationAllowLoseFocus
       Index = 2
-    end
-  end
-  inherited dxFrameLayoutLookAndFeelList: TdxLayoutLookAndFeelList
-    inherited dxLayoutBoldItemCaption: TdxLayoutCxLookAndFeel
-      PixelsPerInch = 96
     end
   end
   object dxScreenTipRepository: TdxScreenTipRepository

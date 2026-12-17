@@ -9,7 +9,7 @@ uses
   cxCustomData, cxData, cxDBData, cxDataStorage, dxDateRanges, cxFilter, dxScrollbarAnnotations, cxNavigator,
   cxContainer, cxControls, cxEdit, cxTextEdit, cxCheckBox, dxToggleSwitch, cxImageList, cxCalendar, cxLabel, cxDBLabel,
   cxLookAndFeels, cxLookAndFeelPainters, dxLayoutLookAndFeels, dxLayoutContainer, dxLayoutControl, dxLayoutcxEditAdapters,
-  dxRichEdit.Platform.Win.Control, dxRichEdit.Control.Core, dxGridFrame, maindata,
+  dxRichEdit.Platform.Win.Control, dxRichEdit.Control.Core, dxGridFrame, MainData,
   cxGrid, cxGridCustomView, cxGridCustomTableView, cxGridTableView, cxGridDBTableView, cxGridLevel, dxPSCore,
   dxRichEdit.NativeApi, dxRichEdit.Options, dxRichEdit.Control, dxRichEdit.Control.SpellChecker, dxRichEdit.Dialogs.EventArgs,
   cxGroupBox, dxPanel, cxGeometry, dxFramedControl, dxRichEdit.Types;
@@ -262,9 +262,8 @@ begin
     ARect := pbSenderPhoto.ClientRect;
     ARect.Height := MaxInt;
     ARect := cxGetImageRect(ARect, dxGetImageSize(ASmartImage), ifmProportionalStretch, True, 100);
-    SenderPhoto.SetSize(ARect);
-    SenderPhoto.cxCanvas.StretchDraw(SenderPhoto.ClientRect, ASmartImage);
-    SenderPhoto.Height := pbSenderPhoto.ClientRect.Height;
+    SenderPhoto.SetSize(pbSenderPhoto.ClientRect);
+    SenderPhoto.cxCanvas.StretchDraw(Rect(0, 0, ARect.Width, ARect.Height), ASmartImage);
     ApplySenderMask;
   finally
     ASmartImage.Free;

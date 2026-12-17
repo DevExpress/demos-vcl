@@ -180,7 +180,7 @@ inherited frmConditionalFormatting: TfrmConditionalFormatting
     inherited lgSetupTools: TdxLayoutGroup
       Visible = True
     end
-    inherited dxLayoutItem1: TdxLayoutItem
+    inherited liContent: TdxLayoutItem
       CaptionOptions.Text = 'cxDBVerticalGrid'
       CaptionOptions.Visible = False
     end

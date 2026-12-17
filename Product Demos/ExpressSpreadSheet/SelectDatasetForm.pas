@@ -5,10 +5,7 @@ unit SelectDatasetForm;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  System.UITypes, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, cxGraphics, dxSpreadSheetReportDesigner,
   cxControls, cxLookAndFeels, cxLookAndFeelPainters, Vcl.Menus,
   dxLayoutContainer, dxLayoutControlAdapters, cxClasses, Vcl.StdCtrls,

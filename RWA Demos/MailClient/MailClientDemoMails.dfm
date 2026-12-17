@@ -1,31 +1,19 @@
 inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
   inherited lcBase: TdxLayoutControl
-    Top = 201
-    Height = 429
-    ExplicitTop = 201
-    ExplicitHeight = 429
+    Top = 181
+    Height = 449
     inherited lblSubject: TcxLabel
       TabOrder = 2
     end
     inherited cxreMain: TcxRichEdit
       TabOrder = 3
-      ExplicitHeight = 322
-      Height = 322
+      Height = 342
     end
     inherited PanelGrid: TdxPanel
-      Height = 411
+      Height = 431
       TabOrder = 1
-      ExplicitHeight = 411
-      inherited PanelFilter: TdxPanel
-        inherited PanelSearch: TdxPanel
-          inherited mrueSearch: TcxMRUEdit
-            ExplicitHeight = 26
-          end
-        end
-      end
       inherited grMain: TcxGrid
-        Height = 369
-        ExplicitHeight = 369
+        Height = 389
         inherited tvMain: TcxGridDBTableView
           PopupMenu = pmMails
           OnKeyDown = tvMainKeyDown
@@ -95,17 +83,17 @@ inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
               3C3F786D6C2076657273696F6E3D22312E302220656E636F64696E673D225554
               462D38223F3E0D0A3C73766720786D6C6E733D22687474703A2F2F7777772E77
               332E6F72672F323030302F737667222076657273696F6E3D22312E3122207669
-              6577426F783D22302030203136203136223E0D0A093C70617468207374796C65
-              3D2266696C6C3A766172282D2D647864732D69636F6E2D636F6C6F722D726564
-              2C2023454433443342292220643D224D382E32303220382E383333612E323035
-              2E3230352030203020312D2E34303320306C2D2E3835352D342E353661312E30
-              373520312E30373520302031203120322E31313320307A4D38203243362E3730
-              31203220352E37323220332E313820352E39363120342E3435376C2E38353520
-              342E353661312E32303520312E32303520302030203020322E33363920306C2E
-              3835342D342E353641322E30373520322E303735203020302030203820326D30
-              203131612E352E3520302031203120302D31202E352E35203020302031203020
-              316D30203161312E3520312E3520302031203020302D3320312E3520312E3520
-              302030203020302033222F3E0D0A3C2F7376673E0D0A}
+              6577426F783D22302030203136203136223E0D0A093C706174682066696C6C3D
+              22766172282D2D647864732D69636F6E2D636F6C6F722D7265642C2023454433
+              443342292220643D224D382E32303220382E383333612E3230352E3230352030
+              203020312D2E34303320306C2D2E3835352D342E353661312E30373520312E30
+              373520302031203120322E31313320307A4D38203243362E373031203220352E
+              37323220332E313820352E39363120342E3435376C2E38353520342E35366131
+              2E32303520312E32303520302030203020322E33363920306C2E3835342D342E
+              353641322E30373520322E303735203020302030203820326D30203131612E35
+              2E3520302031203120302D31202E352E35203020302031203020316D30203161
+              312E3520312E3520302031203020302D3320312E3520312E3520302030203020
+              302033222F3E0D0A3C2F7376673E0D0A}
             HeaderGlyphAlignmentHorz = taCenter
             MinWidth = 25
             Options.HorzSizing = False
@@ -125,16 +113,22 @@ inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
               462D38223F3E0D0A3C73766720786D6C6E733D22687474703A2F2F7777772E77
               332E6F72672F323030302F737667222076657273696F6E3D22312E3122207669
               6577426F783D22302030203136203136223E0D0A093C706174682066696C6C3D
-              2263757272656E74436F6C6F722220643D224D372E30323520332E3032366133
-              2E3520332E3520302030203120342E393520342E39356C2D352E3520352E3563
-              2D2E3830352E3830352D322E3133332E3639352D322E3838382D2E30362D2E38
-              30382D2E3830382D2E3639332D322E3031362E30362D322E3736396C352E352D
-              352E35612E352E35203020302031202E3730372E3730376C2D352E3520352E35
-              632D2E3431382E3431392D2E3432342E39392D2E303620312E3335352E343136
-              2E34313520312E3130382E34323520312E3437342E30366C352E352D352E3561
-              322E3520322E352030203020302D332E3533352D332E3533366C2D352035612E
-              352E352030203020312D2E3730382D2E3730377A222F3E0D0A3C2F7376673E0D
-              0A}
+              2263757272656E74436F6C6F722220643D224D31302E3632322032632E383935
+              2E303120312E37352E33373620322E333820312E3031375331332E393920342E
+              353220313420352E34323361332E343920332E34392030203020312D2E393434
+              20322E3432386C2D2E3030372E303036682D2E3030316C2D352E343420352E35
+              3638682D2E303033632D2E38312E3832322D322E3035392E3732362D322E3833
+              322D2E3035392D2E382D2E3831332D2E3637342D322E3033362E3033382D322E
+              3735386C352E3333322D352E343538612E352E35203020302031202E3731342E
+              376C2D352E33333320352E34362D2E3030322E303032632D2E3337382E333833
+              2D2E3430342E3937392D2E30333620312E3335332E34332E34333520312E3033
+              352E34333620312E3430382E3035396C352E3433332D352E353539632E343338
+              2D2E3436342E36382D312E3038362E3637332D312E37333161322E343820322E
+              34382030203020302D2E37312D312E37313541322E3420322E34203020302030
+              2031302E3631203361322E3420322E342030203020302D312E3639342E36384C
+              332E38353720382E3835612E352E352030203020312D2E3731342D2E374C382E
+              323120322E39376C2E3030392D2E30303841332E3420332E3420302030203120
+              31302E3632322032222F3E0D0A3C2F7376673E0D0A}
             HeaderGlyphAlignmentHorz = taCenter
             MinWidth = 25
             Options.HorzSizing = False
@@ -154,15 +148,17 @@ inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
               462D38223F3E0D0A3C73766720786D6C6E733D22687474703A2F2F7777772E77
               332E6F72672F323030302F737667222076657273696F6E3D22312E3122207669
               6577426F783D22302030203136203136223E0D0A093C706174682066696C6C3D
-              2263757272656E74436F6C6F722220643D224D32203131613220322030203020
-              302032203268386132203220302030203020322D325635613220322030203020
-              302D322D324834613220322030203020302D3220327A6D322D376838632E3535
-              3220302031202E3520312031732D2E3130332E3737372D2E3520312E30314C38
-              20382E34333120332E35353420362E30333843332E30383120352E3738203320
-              352E3520332035732E3434382D3120312D314D3320362E38373620372E373633
-              20392E3434612E352E35203020302030202E34373420304C313320362E383736
-              563131613120312030203020312D3120314834613120312030203020312D312D
-              317A222F3E0D0A3C2F7376673E0D0A}
+              2263757272656E74436F6C6F72222066696C6C2D72756C653D226576656E6F64
+              642220636C69702D72756C653D226576656E6F64642220643D224D3133203361
+              322032203020302031203220327636613220322030203020312D312E37393620
+              312E39394C313320313348336C2D2E3230342D2E303161322032203020302031
+              2D312E3738352D312E3738364C3120313156356132203220302030203120322D
+              327A4D382E32363220392E393236612E352E352030203020312D2E3532342030
+              4C3220362E333934563131613120312030203020302031203168313061312031
+              20302030203020312D3156362E3339347A4D332034613120312030203020302D
+              3120316330202E3133372E3037312E3236342E3138382E3333364C3820382E39
+              31336C352E3831332D332E353737412E342E3420302030203020313420356131
+              20312030203020302D312D317A222F3E0D0A3C2F7376673E0D0A}
             HeaderGlyphAlignmentHorz = taCenter
             MinWidth = 35
             Options.HorzSizing = False
@@ -257,7 +253,7 @@ inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
       Left = 8
       Top = 8
       Width = 180
-      Height = 413
+      Height = 433
       Color = 16448250
       ActiveGroupIndex = -1
       TabOrder = 0
@@ -276,11 +272,12 @@ inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
     end
   end
   inherited bmFrame: TdxBarManager
-    PixelsPerInch = 96
+    Font.Height = -12
+    PixelsPerInch = 168
     DockControlHeights = (
       0
       0
-      201
+      181
       0)
     object bmtbMailNew: TdxBar
       Caption = 'New / Respond'
@@ -332,7 +329,7 @@ inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
       CaptionButtons = <>
       DockedDockingStyle = dsTop
       DockedLeft = 10
-      DockedTop = 59
+      DockedTop = 54
       DockingStyle = dsTop
       FloatLeft = 1296
       FloatTop = 0
@@ -355,7 +352,7 @@ inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
       CaptionButtons = <>
       DockedDockingStyle = dsTop
       DockedLeft = 10
-      DockedTop = 114
+      DockedTop = 104
       DockingStyle = dsTop
       FloatLeft = 1296
       FloatTop = 0
@@ -385,7 +382,7 @@ inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
       CaptionButtons = <>
       DockedDockingStyle = dsTop
       DockedLeft = 10
-      DockedTop = 142
+      DockedTop = 127
       DockingStyle = dsTop
       FloatLeft = 1296
       FloatTop = 0
@@ -594,7 +591,7 @@ inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
   end
   inherited ComponentPrinter: TdxComponentPrinter
     CurrentLink = ComponentPrinterLink1
-    PixelsPerInch = 96
+    PixelsPerInch = 168
     object ComponentPrinterLink1: TdxGridReportLink
       Component = grMain
       PrinterPage.DMPaper = 1
@@ -605,23 +602,38 @@ inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
       PrinterPage.Margins.Left = 12700
       PrinterPage.Margins.Right = 12700
       PrinterPage.Margins.Top = 12700
+      PrinterPage.PageFooter.Font.Charset = DEFAULT_CHARSET
+      PrinterPage.PageFooter.Font.Color = clBlack
+      PrinterPage.PageFooter.Font.Height = -19
+      PrinterPage.PageFooter.Font.Name = 'Tahoma'
+      PrinterPage.PageFooter.Font.Style = []
+      PrinterPage.PageHeader.Font.Charset = DEFAULT_CHARSET
+      PrinterPage.PageHeader.Font.Color = clBlack
+      PrinterPage.PageHeader.Font.Height = -19
+      PrinterPage.PageHeader.Font.Name = 'Tahoma'
+      PrinterPage.PageHeader.Font.Style = []
       PrinterPage.PageSize.X = 215900
       PrinterPage.PageSize.Y = 279400
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
-      Font.Height = -21
+      Font.Height = -37
       Font.Name = 'Times New Roman'
       Font.Style = []
-      PixelsPerInch = 96
+      PixelsPerInch = 168
       BuiltInReportLink = True
     end
   end
   inherited dxLayoutLookAndFeelList1: TdxLayoutLookAndFeelList
     Left = 792
     inherited lslfMain: TdxLayoutSkinLookAndFeel
-      PixelsPerInch = 96
+      Offsets.ControlOffsetHorz = 16
+      Offsets.ControlOffsetVert = 16
+      Offsets.ItemOffset = 21
+      Offsets.RootItemsAreaOffsetHorz = 37
+      Offsets.RootItemsAreaOffsetVert = 37
+      PixelsPerInch = 168
     end
   end
   object SaveDialog1: TdxSaveFileDialog
@@ -651,7 +663,7 @@ inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
     OnPopup = pmPriorityPopup
     Left = 329
     Top = 352
-    PixelsPerInch = 96
+    PixelsPerInch = 168
   end
   object pmMails: TdxRibbonPopupMenu
     BarManager = bmFrame
@@ -694,7 +706,7 @@ inherited MailClientDemoMailsFrame: TMailClientDemoMailsFrame
     OnPopup = pmMailsPopup
     Left = 393
     Top = 352
-    PixelsPerInch = 96
+    PixelsPerInch = 168
   end
   object AutoMakeReadTimer: TTimer
     Enabled = False

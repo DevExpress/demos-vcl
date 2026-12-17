@@ -40,7 +40,7 @@ type
   TfrmVertGridCustomDraw = class(TVerticalGridFrame)
     cxEditRepository1: TcxEditRepository;
     eriTelephoneMaskEdit: TcxEditRepositoryMaskItem;
-    dxLayoutItem1: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     DBVerticalGrid: TcxDBVerticalGrid;
     DBVerticalGridID: TcxDBMultiEditorRow;
     fldTrademark: TcxDBEditorRow;
@@ -96,7 +96,7 @@ type
 implementation
 
 uses
-  maindata, dxFrames, FrameIDs, uStrsConst, Vcl.GraphUtil, dxOffice11, cxVGridUtils,
+  MainData, dxFrames, FrameIDs, uStrsConst, Vcl.GraphUtil, dxOffice11, cxVGridUtils,
   cxVGridViewInfo, cxGeometry, dxThemeConsts, dxUxTheme, cxDrawTextUtils,
   dxThemeManager;
 

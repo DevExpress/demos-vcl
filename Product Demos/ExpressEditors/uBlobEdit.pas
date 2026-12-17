@@ -8,7 +8,7 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
   Vcl.Dialogs, dxFrameCustomControl, cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters, cxContainer, cxEdit,
   dxLayoutcxEditAdapters, dxLayoutContainer, cxTextEdit, cxMaskEdit, cxDropDownEdit, cxBlobEdit, Vcl.ActnList, cxClasses,
-  dxLayoutControl, cxEditRepositoryItems, dxLayoutControlAdapters, Vcl.StdCtrls, cxRadioGroup, maindata, cxSpinEdit,
+  dxLayoutControl, cxEditRepositoryItems, dxLayoutControlAdapters, Vcl.StdCtrls, cxRadioGroup, MainData, cxSpinEdit,
   cxCheckBox, dxGDIPlusClasses;
 
 type
@@ -63,10 +63,7 @@ type
 implementation
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  dxFrames, FrameIDs, uStrsConst, cxGeometry;
+  System.UITypes, dxFrames, FrameIDs, uStrsConst, cxGeometry;
 
 {$R *.dfm}
 

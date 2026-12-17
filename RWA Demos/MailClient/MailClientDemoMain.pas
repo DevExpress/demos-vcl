@@ -38,7 +38,6 @@ type
     bNavigationContacts: TdxBarButton;
     bNavigationMail: TdxBarButton;
     bNavigationTasks: TdxBarButton;
-    btnToday: TcxButton;
     bvgcExport: TdxRibbonBackstageViewGalleryControl;
     bvgcLocationsGroup1: TdxRibbonBackstageViewGalleryGroup;
     bvgcOpen: TdxRibbonBackstageViewGalleryControl;
@@ -47,24 +46,16 @@ type
     bvtsInfo: TdxRibbonBackstageViewTabSheet;
     bvtsOpen: TdxRibbonBackstageViewTabSheet;
     bvtsPrint: TdxRibbonBackstageViewTabSheet;
-    cxButton2: TcxButton;
-    cxGroupBox1: TcxGroupBox;
-    cxGroupBox5: TcxGroupBox;
     cxHintStyleController1: TcxHintStyleController;
-    dnScheduler: TcxDateNavigator;
     dsHelper: TDataSource;
-    dxLayoutControl1: TdxLayoutControl;
-    dxLayoutControl1Group_Root: TdxLayoutGroup;
     dxLayoutSkinLookAndFeel1: TdxLayoutSkinLookAndFeel;
     dxRibbon1: TdxRibbon;
     rtView: TdxRibbonTab;
     dxRibbonStatusBar1: TdxRibbonStatusBar;
     dxRibbonStatusBar1Container3: TdxStatusBarContainerControl;
-    Frame11: TFrame1;
     gbHelpContent: TcxGroupBox;
     ilNavBarLarge: TcxImageList;
     ilNavBarSmall: TcxImageList;
-    ilTreeList: TcxImageList;
     ItemsCountInfo: TdxBarStatic;
     lbAppButton: TdxBarLargeButton;
     lblClientCenter: TcxLabel;
@@ -80,7 +71,6 @@ type
     lbRibbonForm: TdxBarLargeButton;
     lbViewNormal: TdxBarLargeButton;
     lbViewReading: TdxBarLargeButton;
-    liCalendar: TdxLayoutItem;
     odCalendar: TdxOpenFileDialog;
     RibbonBackstageView: TdxRibbonBackstageView;
     rtAppointment: TdxRibbonTab;
@@ -118,7 +108,7 @@ type
     liSupport: TdxLayoutLabeledItem;
     dxLayoutCxLookAndFeel2: TdxLayoutCxLookAndFeel;
     dxLayoutItem3: TdxLayoutItem;
-    cxImageList1: TcxImageList;
+    ilBackstageView: TcxImageList;
     dxLayoutItem6: TdxLayoutItem;
     dxLayoutItem4: TdxLayoutItem;
     dxLayoutItem5: TdxLayoutItem;
@@ -153,14 +143,9 @@ type
     procedure bbTouchModeClick(Sender: TObject);
     procedure bExitClick(Sender: TObject);
     procedure bNavigationMailClick(Sender: TObject);
-    procedure btnTodayClick(Sender: TObject);
     procedure bvgcExportItemClick(Sender: TObject; AItem: TdxRibbonBackstageViewGalleryItem);
     procedure bvgcOpenItemClick(Sender: TObject; AItem: TdxRibbonBackstageViewGalleryItem);
-    procedure cxButton1Click(Sender: TObject);
-    procedure cxButton2Click(Sender: TObject);
     procedure cxTreeList1StylesGetContentStyle(Sender: TcxCustomTreeList; AColumn: TcxTreeListColumn; ANode: TcxTreeListNode; var AStyle: TcxStyle);
-    procedure dnSchedulerCustomDrawBackground(Sender: TObject; ACanvas: TcxCanvas; const ABounds: TRect; var AViewParams: TcxViewParams; var ADone: Boolean);
-    procedure dnSchedulerCustomDrawDayNumber(Sender: TObject; ACanvas: TcxCanvas; AViewInfo: TcxSchedulerDateNavigatorDayNumberViewInfo; var ADone: Boolean);
     procedure dsHelperDataChange(Sender: TObject; Field: TField);
     procedure dxNavBar1GetLinkHint(Sender: TObject; ALink: TdxNavBarItemLink; var AHint: String);
     procedure dxZoomTrackBar1PropertiesChange(Sender: TObject);
@@ -185,13 +170,13 @@ type
     procedure bliFormCornersClick(Sender: TObject);
     procedure bDevModeClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
-    procedure dxNavBarOfficeNavigationBar1Click(Sender: TObject);
     procedure dxRibbon1TabChanged(Sender: TdxCustomRibbon);
     procedure dxRibbon1TabChanging(Sender: TdxCustomRibbon; ANewTab: TdxRibbonTab; var Allow: Boolean);
     procedure dxRibbon1ApplicationMenuClick(Sender: TdxCustomRibbon; var AHandled: Boolean);
     procedure dxRibbon1Resize(Sender: TObject);
     procedure lbViewNormalClick(Sender: TObject);
     procedure lbViewReadingClick(Sender: TObject);
+    procedure dxNavBarOfficeNavigationBar1SelectionChanged(Sender: TObject);
   private
     FMailFormsManager: TdxMailFormsManager;
     FNavBarHintLink: TdxNavBarItemLink;
@@ -201,7 +186,9 @@ type
     FRibbonOldLayout: TdxRibbonLayout;
     FViewStyleNormal: Boolean;
 
+    procedure SkinSelectorAddSkin(Sender: TObject; const AArgs: TdxRibbonSkinSelectorAddSkinArgs);
     procedure SkinSelectorPaletteChanged(Sender: TObject; const AArgs: TdxRibbonSkinSelectorPaletteChangedArgs);
+    procedure SkinSelectorSetup(Sender: TObject);
     procedure SkinSelectorSkinChanged(Sender: TObject; const AArgs: TdxRibbonSkinSelectorSkinChangedArgs);
 
     function GetLookAndFeel: TdxCustomLayoutLookAndFeel;
@@ -253,7 +240,7 @@ implementation
 
 uses
   System.Math, Winapi.ShellAPI, System.Types,
-  dxSkinInfo,
+  dxSkinInfo, dxSkinNames,
   Datasnap.DBClient, dxNavBarSkinBasedViews,
   dxmdaset,
   cxSchedulerCustomResourceView, cxSchedulerDayView, cxSchedulerTimeGridView,
@@ -270,7 +257,6 @@ type
   TdxLayoutSplitterItemAccess = class(TdxLayoutSplitterItem);
   TcxControlAccess = class(TcxControl);
   TdxCustomRibbonAccess = class(TdxCustomRibbon);
-  TdxRibbonSkinSelectorInRibbonPaletteOptionsAccess = class(TdxRibbonSkinSelectorInRibbonPaletteOptions);
 
 constructor TfmMailClientDemoMain.Create(AOwner: TComponent);
 begin
@@ -296,7 +282,6 @@ procedure TfmMailClientDemoMain.FormCreate(Sender: TObject);
 begin
   RootLookAndFeel.AddChangeListener(Self);
   CreateBackstageViewExportGalleryGroup;
-  cxGroupBox5.Parent := nil;
   bliFormCorners.ItemIndex := Ord(SkinController.FormCorners);
 
   FPrintingFrame := TfrmPrinting.Create(Self);
@@ -310,16 +295,19 @@ begin
   Translate;
   SkinController.ScrollMode := scmSmooth;
 
-  FSkinSelector := CreateSkinSelector(tbColorSchemes);
+  FSkinSelector := CreateSkinSelector(tbColorSchemes, SkinSelectorSetup);
   FSkinSelector.Links[0].Index := 0;
-  tbColorSchemes.ItemLinks.FindByItem(FSkinSelector).ViewLevels := [ivlLargeIconWithText, ivlSmallIconWithText];
-  TdxRibbonSkinSelectorInRibbonPaletteOptionsAccess(FSkinSelector.PaletteChooserOptions.InRibbon).ShowCurrentPaletteInRibbon := True;
   FSkinSelector.OnPaletteChanged := SkinSelectorPaletteChanged;
   FSkinSelector.OnSkinChanged := SkinSelectorSkinChanged;
   FSkinSelector.SetSkin('WXI');
   FOldSkinName := 'WXI';
   SkinSelectorPaletteChanged(Self, nil);
   DisableAero := True;
+end;
+
+procedure TfmMailClientDemoMain.SkinSelectorAddSkin(Sender: TObject; const AArgs: TdxRibbonSkinSelectorAddSkinArgs);
+begin
+  AArgs.Accepted := AArgs.SkinGroupName.Contains(TdxSkinNames.TGroups.Vector);
 end;
 
 procedure TfmMailClientDemoMain.SkinSelectorPaletteChanged(Sender: TObject; const AArgs: TdxRibbonSkinSelectorPaletteChangedArgs);
@@ -344,6 +332,11 @@ begin
   DM.stUnreadStyle.TextColor          := TdxColorData.Create(TdxNamedColorKind.Default).GetDisplayColor;
 end;
 
+procedure TfmMailClientDemoMain.SkinSelectorSetup(Sender: TObject);
+begin
+  TdxRibbonSkinSelector(Sender).OnAddSkin := SkinSelectorAddSkin;
+end;
+
 procedure TfmMailClientDemoMain.SkinSelectorSkinChanged(Sender: TObject; const AArgs: TdxRibbonSkinSelectorSkinChangedArgs);
 begin
   SetEventDialogsStyle;
@@ -358,7 +351,6 @@ begin
   rtAppointment.Context := dxRibbon1.Contexts[0];
   bbTouchMode.Down := SkinController.TouchMode;
   dxNavBarOfficeNavigationBar1.Items.SelectedItem := dxNavBarOfficeNavigationBar1.Items[0];
-  dxNavBarOfficeNavigationBar1.OnClick(Self);
   if Height > Monitor.Height - 150 then
   begin
     Height := Monitor.Height - 150;
@@ -380,20 +372,6 @@ end;
 
 procedure TfmMailClientDemoMain.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
-end;
-
-procedure TfmMailClientDemoMain.dnSchedulerCustomDrawBackground(Sender: TObject; ACanvas: TcxCanvas;
-  const ABounds: TRect; var AViewParams: TcxViewParams; var ADone: Boolean);
-begin
-  ACanvas.FillRect(ABounds, dnScheduler.LookAndFeel.Painter.DefaultContentColor);
-  ADone := True;
-end;
-
-procedure TfmMailClientDemoMain.dnSchedulerCustomDrawDayNumber(Sender: TObject;
-  ACanvas: TcxCanvas; AViewInfo: TcxSchedulerDateNavigatorDayNumberViewInfo; var ADone: Boolean);
-begin
-  if dxDayOfWeek(AViewInfo.Date) in [dSunday, dSaturday] then
-    ACanvas.Font.Color := clRed;
 end;
 
 procedure TfmMailClientDemoMain.dsHelperDataChange(Sender: TObject;
@@ -429,7 +407,7 @@ var
   I: TSupportedExportType;
 begin
   AGroup := bvgcExport.Gallery.Groups.Add;
-  for I := Low(TSupportedExportType) to High(TSupportedExportType) do
+  for I := exHTML to exText do
   begin
     AItem := AGroup.Items.Add;
     AItem.Caption := GetSupportedExportName(I);
@@ -503,20 +481,12 @@ end;
 
 procedure TfmMailClientDemoMain.UpdateIcons;
 var
-  AIsVectorSkin: Boolean;
   AGlyphs: TcxImageCollection;
   ALargeImages, ASmallImages: TcxImageList;
 begin
-  AIsVectorSkin := (RootLookAndFeel.ActiveStyle = lfsSkin) and (RootLookAndFeel.SkinPainter <> nil) and HasSkinPalette;
-  ALargeImages := DM.ilToolbarsLarge;
+  ALargeImages := DM.ilToolbarsLargeSVG;
   ASmallImages := DM.ilToolbarsSmallSVG;
-  AGlyphs := dm.icImages;
-  if AIsVectorSkin then
-  begin
-    ALargeImages := DM.ilToolbarsLargeSVG;
-    ASmallImages := DM.ilToolbarsSmallSVG;
-    AGlyphs := dm.icImagesSVG;
-  end;
+  AGlyphs := dm.icImagesSVG;
   if ActiveFrame <> nil then
   begin
     ActiveFrame.bmFrame.LargeImages := ALargeImages;
@@ -548,12 +518,6 @@ end;
 procedure TfmMailClientDemoMain.bNavigationMailClick(Sender: TObject);
 begin
   dxNavBarOfficeNavigationBar1.Items.SelectedItem := dxNavBarOfficeNavigationBar1.Items[TdxBarButton(Sender).Tag];
-  dxNavBarOfficeNavigationBar1.OnClick(Self);
-end;
-
-procedure TfmMailClientDemoMain.btnTodayClick(Sender: TObject);
-begin
-  dnScheduler.InnerDateNavigator.GoToDate(Date, vmDay);
 end;
 
 procedure TfmMailClientDemoMain.bvgcExportItemClick(Sender: TObject; AItem: TdxRibbonBackstageViewGalleryItem);
@@ -574,17 +538,6 @@ begin
       HideHourglassCursor;
     end;
   end;
-end;
-
-procedure TfmMailClientDemoMain.cxButton1Click(Sender: TObject);
-begin
-  liCalendar.Visible := False;
-end;
-
-procedure TfmMailClientDemoMain.cxButton2Click(Sender: TObject);
-begin
-  liCalendar.Visible := True;
-//  dxNavBarOfficeNavigationBar1.HidePeekForm;
 end;
 
 procedure TfmMailClientDemoMain.cxTreeList1StylesGetContentStyle(
@@ -615,7 +568,6 @@ procedure TfmMailClientDemoMain.OpenFrame(AFrameID: Integer);
 begin
   RibbonBackstageView.Visible := False;
   dxNavBarOfficeNavigationBar1.Items.SelectedItem := dxNavBarOfficeNavigationBar1.Items[AFrameID];
-  dxNavBarOfficeNavigationBar1.OnClick(Self);
 end;
 
 function TfmMailClientDemoMain.SetNodeCaption(ARootNode: TcxTreeListNode;
@@ -710,7 +662,6 @@ begin
   liOpen.CaptionOptions.Text := cxGetResourceString(@sOpen);
   liPrint.CaptionOptions.Text := cxGetResourceString(@sPrintButton);
   liExport.CaptionOptions.Text := cxGetResourceString(@sExport);
-  btnToday.Caption := cxGetResourceString(@dxSBAR_DATETODAY);
   TdxOfficeSearchBoxProperties(beiOfficeSearchBox.Properties).Nullstring := cxGetResourceString(@sOfficeSearchBoxNullString);
   FPrintingFrame.Translate;
 end;
@@ -776,7 +727,8 @@ begin
   actQATBelowRibbon.Checked := dxRibbon1.QuickAccessToolbar.Position = qtpBelowRibbon;
 end;
 
-procedure TfmMailClientDemoMain.dxNavBarOfficeNavigationBar1Click(Sender: TObject);
+procedure TfmMailClientDemoMain.dxNavBarOfficeNavigationBar1SelectionChanged(
+  Sender: TObject);
 begin
   dxRibbon1.Tabs[1].Active := True;
   dxMailClientDemoFrameManager.ShowFrame(dxNavBarOfficeNavigationBar1.Items.SelectedItem.Index, gbFramesDisplay);

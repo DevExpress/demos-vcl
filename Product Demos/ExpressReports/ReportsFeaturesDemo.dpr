@@ -17,6 +17,7 @@ uses
   dxSplashForms,
   Winapi.Windows,
   dxSkinsDefaultPainters,
+  dxSplashUnit in '..\Common\dxSplashUnit.pas',
   dxBackend.Utils.EdgeBrowserAdapter,
   uMainForm in 'uMainForm.pas' {MainForm},
   uDemoDataModule in 'uDemoDataModule.pas' {DemoDataModule: TDataModule},
@@ -30,7 +31,6 @@ uses
 {$R *.res}
 {$R ReportsFeaturesIcon.res}
 {$R ..\Common\dxDPIAwareManifestPM2.res}
-{$R '..\Common\Demo_dxSplashResource.res'}
 
 function GetPlatformInstallPath(const ABDSVersion: string): string;
 const
@@ -128,9 +128,6 @@ begin
   Application.Title := 'ExpressReports Features Demo';
   Application.Initialize;
   Application.MainFormOnTaskbar := True;
-  TdxSkinsUserSkinLoader.LoadUserSkin(GetSkinResFileName, 'WXI');
-  var ASplashForm := TdxSplashFormManager.SplashForm;
-  ASplashForm.Show;
   Application.CreateForm(TDemoDataModule, DemoDataModule);
   try
     if not CheckBrowserLib then
@@ -143,7 +140,7 @@ begin
     TdxBackendAzureOpenAIClientSettings.APIKey := 'DEMO';
     TdxBackendAzureOpenAIClientSettings.DeploymentName := 'demo-mini';
 
-    TdxBackend.Instance.Start;
+    TdxBackend.Start;
 
     RereadDefaultPrinterPage;
     dxInitPrintDevice(False);
@@ -157,7 +154,6 @@ begin
     end;
     MainForm.UpdateBaseMenuOptions;
   except
-    ASplashForm.Hide;
     Application.HandleException(nil);
     Cleanup;
     Exit;

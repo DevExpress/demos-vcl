@@ -14,7 +14,7 @@ uses
 type
   TfrmScrollAnnotations = class(TVerticalGridFrame)
     cxDBVerticalGrid1: TcxDBVerticalGrid;
-    dxLayoutItem1: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     frScrollbarAnnotationControlPanel1: TfrmScrollbarAnnotationControlPanel;
     dxLayoutItem2: TdxLayoutItem;
     cxDBVerticalGrid1TaskName: TcxDBEditorRow;

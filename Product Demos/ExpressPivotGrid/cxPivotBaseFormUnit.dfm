@@ -17,6 +17,7 @@ inherited cxPivotGridDemoUnitForm: TcxPivotGridDemoUnitForm
       Top = 10
       Width = 616
       Height = 262
+      BorderStyle = cxcbsNone
       FieldHeaderImages = dmPivot.imgHeaders
       Font.Charset = ANSI_CHARSET
       Font.Color = clWindowText
@@ -60,14 +61,13 @@ inherited cxPivotGridDemoUnitForm: TcxPivotGridDemoUnitForm
       AlignHorz = ahRight
       Index = 0
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liPivotGrid: TdxLayoutItem
       Parent = lgMainGroup
       AlignHorz = ahClient
       AlignVert = avClient
       Control = DBPivotGrid
       ControlOptions.OriginalHeight = 320
       ControlOptions.OriginalWidth = 300
-      ControlOptions.ShowBorder = False
       Index = 0
     end
   end

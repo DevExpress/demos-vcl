@@ -137,11 +137,7 @@ begin
         ARequest.SetHeaderValue('User-Agent', 'x-ms-client-request-id');
         ARequest.SetHeaderValue('Content-Type', 'application/json');
         ARequest.SetHeaderValue('Authorization','Bearer ' + FApiToken);
-{$IFDEF DELPHI101BERLIN}
         ASourceStream := TStringStream.Create(ARequestJson.ToString, TEncoding.UTF8, False);
-{$ELSE}
-        ASourceStream := TStringStream.Create(StringReplace(ARequestJson.ToString, #13#10, '\r\n', [rfReplaceAll]), TEncoding.UTF8, False); 
-{$ENDIF}
         try
           ARequest.SourceStream := ASourceStream;
           AContent := TBytesStream.Create;

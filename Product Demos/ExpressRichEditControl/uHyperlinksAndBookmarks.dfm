@@ -123,7 +123,7 @@ inherited frmRichEditHyperlinksAndBookmarks: TfrmRichEditHyperlinksAndBookmarks
     ExplicitTop = 130
     ExplicitWidth = 553
   end
-  inherited lcDescription: TdxLayoutControl
+  inherited lcRichEditControl: TdxLayoutControl
     Width = 553
     ExplicitWidth = 553
   end

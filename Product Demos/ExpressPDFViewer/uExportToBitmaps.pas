@@ -5,10 +5,7 @@ unit uExportToBitmaps;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters, cxContainer, cxEdit,
+  System.UITypes, cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters, cxContainer, cxEdit,
   dxLayoutcxEditAdapters, dxLayoutControlAdapters, dxLayoutContainer, cxClasses, cxCheckBox, Vcl.StdCtrls, cxTextEdit,
   cxMaskEdit, cxSpinEdit, System.Classes, Vcl.Controls, dxLayoutControl, uExportToFileDialog;
 

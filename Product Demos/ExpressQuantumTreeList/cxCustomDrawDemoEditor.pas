@@ -32,7 +32,7 @@ type
     dxLayoutControl1Group_Root: TdxLayoutGroup;
     dxLayoutControl1: TdxLayoutControl;
     dxLayoutGroup1: TdxLayoutGroup;
-    dxLayoutItem1: TdxLayoutItem;
+    liTreeList: TdxLayoutItem;
     dxLayoutGroup2: TdxLayoutGroup;
     dxLayoutGroup3: TdxLayoutGroup;
     dxLayoutGroup4: TdxLayoutGroup;

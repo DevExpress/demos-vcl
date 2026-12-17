@@ -5,11 +5,8 @@ unit Main;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
-  Vcl.Dialogs, Vcl.ExtCtrls, Vcl.Menus, Vcl.StdCtrls,
+  System.UITypes, System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants,
+  System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.Menus, Vcl.StdCtrls,
   cxGraphics, cxClasses, cxControls, cxLookAndFeels, cxLookAndFeelPainters, dxRibbonSkins,
   cxContainer, cxEdit, cxDrawTextUtils,
   dxPSGlbl, dxPSUtl, dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
@@ -91,7 +88,7 @@ var
 implementation
 
 uses
-  dxFrames, dxSkinInfo, FrameIDs, maindata, uStrsConst, dxOffice11, dxGridFrame, cxGridTableView,
+  dxFrames, dxSkinInfo, FrameIDs, MainData, uStrsConst, dxOffice11, dxGridFrame, cxGridTableView,
   dxSkinsdxRibbonPainter, dxSkinsLookAndFeelPainter;
 
 {$R *.dfm}

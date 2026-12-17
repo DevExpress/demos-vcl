@@ -8,10 +8,10 @@ uses
   dxRatingControl, cxImageList, cxEditRepositoryItems, cxCustomData, cxData, cxDBData,
   cxDataStorage, dxDateRanges, cxFilter, dxScrollbarAnnotations, cxNavigator, cxLookAndFeels,
   cxLookAndFeelPainters, dxLayoutLookAndFeels, dxLayoutControl, dxLayoutContainer,
-  dxGridFrame, maindata, cxTextEdit, cxMaskEdit, cxDropDownEdit,
+  dxGridFrame, MainData, cxTextEdit, cxMaskEdit, cxDropDownEdit,
   dxLayoutControlAdapters, dxLayoutcxEditAdapters, cxGrid, cxGridLevel, cxGridCustomView,
   cxGridCustomTableView, cxGridTableView, cxGridDBTableView, cxGridInplaceEditForm,
-  cxGroupBox, dxPanel, cxGeometry, dxFramedControl;
+  cxGroupBox, dxPanel, cxGeometry, dxFramedControl, cxGridViewLayoutContainer, System.ImageList;
 
 type
   TfrmGridCustomRowLayout = class(TdxGridFrame)

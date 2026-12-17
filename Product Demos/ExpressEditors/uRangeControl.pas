@@ -1,5 +1,7 @@
 unit uRangeControl;
 
+{$I cxVer.inc}
+
 interface
 
 uses
@@ -15,10 +17,7 @@ type
     Y: Integer;
   end;
 
-  TChartDataList = class(TList<TChartData>)
-  public
-    constructor Create;
-  end;
+  TChartDataList = class(TList<TChartData>);
 
   TfrmRangeControl = class(TdxCustomDemoFrame)
     cbAnimation: TcxCheckBox;
@@ -369,13 +368,6 @@ begin
   AScales := AProperties.Scales;
   for I := 0 to cxCheckComboBox1.Properties.Items.Count - 1 do
     AScales.GetScale(TdxRangeControlDateTimeScaleUnit(I + Ord(rcduDay))).Visible := cxCheckComboBox1.States[I] = cbsChecked;
-end;
-
-{ TChartDataList }
-
-constructor TChartDataList.Create;
-begin
-  inherited Create{$IFDEF DELPHI12}(IComparer<TChartData>(TdxComparer<TChartData>.Default)){$ENDIF};
 end;
 
 initialization

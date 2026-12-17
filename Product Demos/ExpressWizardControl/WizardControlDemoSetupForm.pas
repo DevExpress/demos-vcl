@@ -12,8 +12,8 @@ uses
   dxCustomWizardControl, dxWizardControl, cxGroupBox, cxRadioGroup, cxTextEdit,
   cxMaskEdit, cxDropDownEdit, cxLabel, Vcl.ComCtrls, cxTreeView,
   dxLayoutcxEditAdapters, dxLayoutContainer, dxLayoutControlAdapters,
-  dxLayoutControl, dxLayoutLookAndFeels, dxGalleryControl, Vcl.ImgList, cxClasses,
-  dxSkinsCore, dxSkinsDefaultPainters, dxForms, cxImageList, dxSkinNames;
+  dxLayoutControl, dxGalleryControl, Vcl.ImgList, cxClasses,
+  dxSkinsCore, dxSkinsDefaultPainters, dxForms, cxImageList, dxSkinNames, System.ImageList;
 
 type
   { TdxWizardControlDemoSetupForm }
@@ -21,8 +21,6 @@ type
   TdxWizardControlDemoSetupForm = class(TdxForm)
     btnStartDemo: TcxButton;
     cbSkinForm: TcxCheckBox;
-    dxLayoutCxLookAndFeel: TdxLayoutCxLookAndFeel;
-    dxLayoutLookAndFeelList: TdxLayoutLookAndFeelList;
     dxSetupFormLayoutControl: TdxLayoutControl;
     dxSetupFormLayoutControlGroup_Root: TdxLayoutGroup;
     dxSetupFormLayoutControlItem1: TdxLayoutItem;
@@ -34,14 +32,14 @@ type
     rgTransitionEffect: TcxRadioGroup;
     rgViewStyle: TcxRadioGroup;
     cxImageList1: TcxImageList;
-    dxGalleryControl1: TdxGalleryControl;
+    gcSkinGallery: TdxGalleryControl;
     dxSetupFormLayoutControlItem2: TdxLayoutItem;
     dxSetupFormLayoutControlGroup2: TdxLayoutGroup;
     dxSetupFormLayoutControlGroup3: TdxLayoutGroup;
     dxSetupFormLayoutControlGroup6: TdxLayoutGroup;
     procedure cbSkinFormClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
-    procedure dxGalleryControl1ItemClick(Sender: TObject; AItem: TdxGalleryControlItem);
+    procedure gcSkinGalleryItemClick(Sender: TObject; AItem: TdxGalleryControlItem);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
   private
@@ -150,7 +148,6 @@ procedure TdxWizardControlDemoSetupForm.PopulateGallery(AGroups: TdxGalleryContr
 
 var
   AGroup: TdxGalleryControlGroup;
-  APainter: TcxCustomLookAndFeelPainter;
   I, J: Integer;
   AStream: TStream;
   AReader: TdxSkinBinaryReader;
@@ -162,15 +159,6 @@ begin
   AGroups.BeginUpdate;
   try
     AGroups.Clear;
-    for I := 0 to cxLookAndFeelPaintersManager.Count - 1 do
-    begin
-      APainter := cxLookAndFeelPaintersManager.Items[I];
-      if not APainter.IsInternalPainter then
-      begin
-        AItemInfo := TLFItemInfo.Create(Self, APainter);
-        AddGroupAndItem(AItemInfo);
-      end;
-    end;
     if GetSkinResFileName <> '' then
     begin
       AStream := TFileStream.Create(GetSkinResFileName, fmOpenRead or fmShareDenyNone);
@@ -228,7 +216,7 @@ begin
     FreeAndNil(FSkinController);
 end;
 
-procedure TdxWizardControlDemoSetupForm.dxGalleryControl1ItemClick(
+procedure TdxWizardControlDemoSetupForm.gcSkinGalleryItemClick(
   Sender: TObject; AItem: TdxGalleryControlItem);
 begin
   TItemInfo(AItem.Tag).ApplyStyle;
@@ -236,7 +224,7 @@ end;
 
 procedure TdxWizardControlDemoSetupForm.FormCreate(Sender: TObject);
 begin
-  PopulateGallery(dxGalleryControl1.Gallery.Groups);
+  PopulateGallery(gcSkinGallery.Gallery.Groups);
   cbSkinForm.Checked := True;
 end;
 
@@ -245,10 +233,10 @@ var
   I, J: Integer;
   AItemInfo: TItemInfo;
 begin
-  for I := 0 to dxGalleryControl1.Gallery.Groups.Count - 1 do
-    for J := 0 to dxGalleryControl1.Gallery.Groups[I].Items.Count - 1 do
+  for I := 0 to gcSkinGallery.Gallery.Groups.Count - 1 do
+    for J := 0 to gcSkinGallery.Gallery.Groups[I].Items.Count - 1 do
     begin
-      AItemInfo := TItemInfo(dxGalleryControl1.Gallery.Groups[I].Items[J].Tag);
+      AItemInfo := TItemInfo(gcSkinGallery.Gallery.Groups[I].Items[J].Tag);
       AItemInfo.Free;
     end;
 end;

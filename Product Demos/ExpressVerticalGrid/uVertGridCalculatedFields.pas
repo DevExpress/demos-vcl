@@ -16,7 +16,7 @@ uses
 type
   TfrmCalculatedFields = class(TVerticalGridFrame)
     VerticalGrid: TcxDBVerticalGrid;
-    dxLayoutItem1: TdxLayoutItem;
+    liContent: TdxLayoutItem;
     vgrCategoryRow1: TcxCategoryRow;
     vgrOrderID: TcxDBEditorRow;
     vgrUnitPrice: TcxDBEditorRow;
@@ -52,7 +52,7 @@ implementation
 {$R *.dfm}
 
 uses
-  maindata, dxFrames, FrameIDs, uStrsConst, dxSpreadSheetTypes, dxSpreadSheetUtils;
+  MainData, dxFrames, FrameIDs, uStrsConst, dxSpreadSheetTypes, dxSpreadSheetUtils;
 
 type
   TdxGalleryControlOptionsBehaviorAccess = class(TdxGalleryControlOptionsBehavior);

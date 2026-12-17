@@ -5,10 +5,8 @@ unit dxSpreadSheetCustomFormUnit;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
+  System.UITypes, System.Types, Winapi.Windows, Winapi.Messages, System.SysUtils,
+  System.Variants, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms,
   Vcl.Dialogs, dxCustomSpreadSheetBaseFormUnit, cxGraphics, cxControls,
   cxLookAndFeels, cxLookAndFeelPainters, dxSpreadSheetCore, dxSpreadSheetStrs,
   dxSpreadSheetClasses, dxSpreadSheetTypes, dxSpreadSheet, dxBarBuiltInMenu,
@@ -25,9 +23,8 @@ type
   TdxSpreadSheetDemoCustomForm = class(TdxCustomSpreadSheetDemoUnitForm)
     lgSpreadSheet: TdxLayoutGroup;
     liSpreadSheet: TdxLayoutItem;
-    pnlSite: TPanel;
     ssFormulaBar: TdxSpreadSheetFormulaBar;
-    Splitter: TcxSplitter;
+    liFormulaBar: TdxLayoutItem;
 
     procedure SpreadSheetDocumentSelectionChanged(Sender: TObject);
     procedure SpreadSheetDocumentEdited(Sender: TdxSpreadSheetCustomView);

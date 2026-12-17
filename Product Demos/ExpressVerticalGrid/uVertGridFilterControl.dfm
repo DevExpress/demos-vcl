@@ -9,13 +9,13 @@ inherited frmVerticalGridFilterControl: TfrmVerticalGridFilterControl
       Top = 206
       Width = 793
       Height = 210
+      BorderStyle = cxcbsNone
       FilterBox.CriteriaDisplayStyle = fcdsTokens
       FilterBox.Visible = fvNonEmpty
       LayoutStyle = lsMultiRecordView
       OptionsView.RowHeaderWidth = 116
       OptionsView.ValueWidth = 176
       OptionsBehavior.RowFiltering = bTrue
-      Navigator.Buttons.CustomButtons = <>
       ScrollbarAnnotations.CustomAnnotations = <>
       TabOrder = 6
       DataController.DataSource = dmMain.dsDXCustomers
@@ -151,12 +151,8 @@ inherited frmVerticalGridFilterControl: TfrmVerticalGridFilterControl
         'Tokens'
         'Text')
       Properties.OnEditValueChanged = cbCriteriaDisplayStylePropertiesEditValueChanged
-      Style.BorderColor = clWindowFrame
-      Style.BorderStyle = ebs3D
       Style.HotTrack = False
       Style.TransparentBorder = False
-      Style.ButtonStyle = bts3D
-      Style.PopupBorderStyle = epbsFrame3D
       TabOrder = 5
       Text = 'Tokens'
       Height = 21
@@ -184,14 +180,13 @@ inherited frmVerticalGridFilterControl: TfrmVerticalGridFilterControl
       Index = -1
       Special = True
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liContent: TdxLayoutItem
       Parent = lgContent
       AlignHorz = ahClient
       AlignVert = avClient
       Control = VerticalGrid
       ControlOptions.OriginalHeight = 450
       ControlOptions.OriginalWidth = 150
-      ControlOptions.ShowBorder = False
       Index = 0
     end
     object dxLayoutItem2: TdxLayoutItem
@@ -209,7 +204,6 @@ inherited frmVerticalGridFilterControl: TfrmVerticalGridFilterControl
       AlignHorz = ahClient
       AlignVert = avBottom
       CaptionOptions.Text = 'New Group'
-      ButtonOptions.Buttons = <>
       LayoutDirection = ldHorizontal
       ShowBorder = False
       Index = 1
@@ -268,18 +262,13 @@ inherited frmVerticalGridFilterControl: TfrmVerticalGridFilterControl
     object dxLayoutItem7: TdxLayoutItem
       Parent = dxLayoutGroup1
       AlignHorz = ahRight
-      AlignVert = avCenter
+      AlignVert = avClient
       CaptionOptions.Text = 'Criteria Display Style'
       Control = cbCriteriaDisplayStyle
       ControlOptions.OriginalHeight = 21
       ControlOptions.OriginalWidth = 121
       ControlOptions.ShowBorder = False
       Index = 5
-    end
-  end
-  inherited dxFrameLayoutLookAndFeelList: TdxLayoutLookAndFeelList
-    inherited dxLayoutBoldItemCaption: TdxLayoutCxLookAndFeel
-      PixelsPerInch = 96
     end
   end
   object OpenDialog: TdxOpenFileDialog

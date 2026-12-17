@@ -794,7 +794,7 @@ inherited MailClientDemoCalendarFrame: TMailClientDemoCalendarFrame
       ButtonStyle = bsChecked
       GroupIndex = 21
       OnClick = lbCalendarChangeViewClick
-      LargeImageIndex = 63
+      LargeImageIndex = 64
       SyncImageIndex = False
       ImageIndex = 75
     end
@@ -803,7 +803,7 @@ inherited MailClientDemoCalendarFrame: TMailClientDemoCalendarFrame
       Category = 0
       Visible = ivAlways
       ImageIndex = 97
-      LargeImageIndex = 64
+      LargeImageIndex = 65
       ItemLinks = <
         item
           ViewLevels = [ivlSmallIconWithText]

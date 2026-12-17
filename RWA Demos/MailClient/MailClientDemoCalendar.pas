@@ -142,6 +142,7 @@ type
     procedure InitializeLabelAsMenu;
     procedure InitializeReminderMenu;
     procedure RefreshContextMenu;
+    procedure RefreshGlyphs;
     procedure Zoom(ADirection: Integer);
 
     function GetSelectedDaysCount: Integer;
@@ -149,6 +150,7 @@ type
     function GetSelectedEventCount: Integer;
   protected
     procedure AfterActivate; override;
+    procedure ChangeScale(M, D: Integer; isDpiChange: Boolean); override;
     function GetCaption: string; override;
     function GetContextRibbonTab: TdxRibbonTab; override;
     class function GetFrameID: Integer; override;
@@ -195,6 +197,7 @@ type
 implementation
 
 uses
+  System.Types, cxGeometry, dxCoreGraphics,
   MailClientDemoMain, MailClientDemoData, cxDateUtils,  cxSchedulerDialogs, cxExportSchedulerLink,
   cxSchedulerRecurrenceSelectionDialog, LocalizationStrs, dxBarStrs;
 
@@ -208,6 +211,13 @@ const
 type
   TdxBarLargeButtonAccess = class(TdxBarLargeButton);
 
+procedure TMailClientDemoCalendarFrame.ChangeScale(M, D: Integer;
+  isDpiChange: Boolean);
+begin
+  inherited;
+  RefreshContextMenu;
+end;
+
 constructor TMailClientDemoCalendarFrame.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
@@ -218,8 +228,6 @@ begin
   InitializeShowTimeAsMenu;
   InitializeLabelAsMenu;
   InitializeReminderMenu;
-  fmMailClientDemoMain.dnScheduler.Scheduler := Scheduler;
-  fmMailClientDemoMain.Frame11.dnScheduler.Scheduler := Scheduler;
 end;
 
 procedure TMailClientDemoCalendarFrame.AfterActivate;
@@ -419,7 +427,8 @@ var
 begin
   siShowTimeAs.Images := TimeLinePatterns;
   ilShowTimeAs.Clear;
-  ilShowTimeAs.AddImage(DM.ilToolBarsLargeSVG, 47);
+  ilShowTimeAs.AddImage(DM.ilToolBarsSmallSVG, 47);
+
   ilShowTimeAsLarge.Clear;
   ilShowTimeAsLarge.AddImage(DM.ilToolBarsLargeSVG, 47);
   for I := 0 to TimeLinePatterns.Count - 1 do
@@ -454,6 +463,8 @@ var
   ABitmap: TcxAlphaBitmap;
 begin
   siLabelAs.Images := EventLabels.Images;
+  siLabelAs.OnPopup := bpmLabelAsPopup;
+
   ilLabelAs.AddImage(DM.ilToolBarsLargeSVG, 48);
   ilLabelAsLarge.AddImage(DM.ilToolBarsLargeSVG, 48);
   for I := 0 to EventLabels.Count - 1 do
@@ -496,51 +507,11 @@ begin
 end;
 
 procedure TMailClientDemoCalendarFrame.RefreshContextMenu;
-
-  procedure RefreshItemBitmap(AItem: TdxBarSubItem; AImageList: TcxImageList; AIndex: Integer);
-  var
-    ABitmap: TcxBitmap;
-  begin
-    ABitmap := TcxBitmap.Create;
-    try
-      AImageList.GetBitmap(AIndex, ABitmap);
-      AItem.Glyph.Assign(ABitmap);
-    finally
-      ABitmap.Free;
-    end;
-  end;
-
-  function GetSelectedStateIndex: Integer;
-  begin
-    if SelectedEventCount = 1 then
-      Result := SelectedEvents[0].State + 1
-    else
-      Result := 0;
-  end;
-
-  function GetSelectedLabelColorIndex: Integer;
-  begin
-    if SelectedEventCount = 1 then
-      Result := EventLabels.IndexOfColor(SelectedEvents[0].LabelColor) + 1
-    else
-      Result := 0;
-  end;
-
 var
   AProperties: TcxComboBoxProperties;
   AIndex: Integer;
 begin
-  if fmMailClientDemoMain.dxRibbon1.Layout = TdxRibbonLayout.Simplified then
-  begin
-    RefreshItemBitmap(siShowTimeAs, ilShowTimeAs, GetSelectedStateIndex);
-    RefreshItemBitmap(siLabelAs, ilLabelAs, GetSelectedLabelColorIndex);
-  end
-  else
-  begin
-    RefreshItemBitmap(siShowTimeAs, ilShowTimeAsLarge, GetSelectedStateIndex);
-    RefreshItemBitmap(siLabelAs, ilLabelAsLarge, GetSelectedLabelColorIndex);
-  end;
-
+  RefreshGlyphs;
   lbRecurrence.Down := (SelectedEventCount = 1) and SelectedEvents[0].IsRecurring;
   if SelectedEventCount > 1 then
     cbReminder.EditValue := ''
@@ -559,6 +530,77 @@ begin
           cbReminder.EditValue := '';
       end;
     end;
+end;
+
+procedure TMailClientDemoCalendarFrame.RefreshGlyphs;
+
+  function GetSelectedLabelColorIndex: Integer;
+  begin
+    if SelectedEventCount = 1 then
+      Result := EventLabels.IndexOfColor(SelectedEvents[0].LabelColor)
+    else
+      Result := 0;
+  end;
+
+  function GetSelectedStateIndex: Integer;
+  begin
+    if SelectedEventCount = 1 then
+      Result := SelectedEvents[0].State
+    else
+      Result := 0;
+  end;
+
+  procedure SetGlyph(ABarItem: TdxBarSubItem; ABitmap: TcxBitmap; ASourceDPI: Integer);
+  begin
+    ABarItem.Glyph.SourceDPI := ASourceDPI;
+    ABarItem.Glyph.SourceHeight := ABitmap.Width;
+    ABarItem.Glyph.SourceWidth := ABitmap.Height;
+    ABarItem.Glyph.Assign(ABitmap);
+  end;
+
+var
+  AScaleFactor: TdxScaleFactor;
+  AImageList: TcxImageList;
+  APalette: IdxColorPalette;
+  ASize: TSize;
+  AMargins: TRect;
+  ABitmap: TcxAlphaBitmap;
+const
+  cLabelAsIndex = 48;
+  cShowAsIndex = 47;
+begin
+  AScaleFactor := fmMailClientDemoMain.ScaleFactor;
+  if fmMailClientDemoMain.dxRibbon1.Layout = TdxRibbonLayout.Simplified then
+    AImageList := DM.ilToolBarsSmallSVG
+  else
+    AImageList := DM.ilToolBarsLargeSVG;
+
+  APalette := fmMailClientDemoMain.dxRibbon1.ColorScheme.GetSkinColorsProvider;
+
+  ASize := AScaleFactor.Apply(TSize.Create(AImageList.Width, AImageList.Height));
+  AMargins := AScaleFactor.Apply(TRect.Create(-4, -4, -4, -4));
+
+  ABitmap := TcxAlphaBitmap.CreateSize(ASize);
+  try
+    ABitmap.cxCanvas.FillRect(cxRectInflate(ABitmap.ClientRect, AMargins), EventLabels[GetSelectedLabelColorIndex].Color);
+    TdxImageDrawer.DrawImage(ABitmap.Canvas, ABitmap.ClientRect, nil, AImageList, cLabelAsIndex, ifmNormal, idmNormal, False, APalette, AScaleFactor.GetDiscreteFactor, True);
+    ABitmap.SetAlphaChannel(0);
+    SetGlyph(siLabelAs, ABitmap, AScaleFactor.Apply(96));
+  finally
+    ABitmap.Free;
+  end;
+
+  ABitmap := TcxAlphaBitmap.CreateSize(ASize);
+  try
+    ABitmap.cxCanvas.Brush := StateBrushes[GetSelectedStateIndex];
+    ABitmap.Canvas.FillRect(cxRectInflate(ABitmap.ClientRect, AMargins));
+    TdxImageDrawer.DrawImage(ABitmap.Canvas, ABitmap.ClientRect, nil, AImageList, cShowAsIndex, ifmNormal, idmNormal, False, APalette, AScaleFactor.GetDiscreteFactor, True);
+    ABitmap.SetAlphaChannel(0);
+    SetGlyph(siShowTimeAs, ABitmap, AScaleFactor.Apply(96));
+  finally
+    ABitmap.Free;
+  end;
+
 end;
 
 procedure TMailClientDemoCalendarFrame.GroupByClick(Sender: TObject);

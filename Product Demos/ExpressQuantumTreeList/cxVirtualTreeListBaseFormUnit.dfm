@@ -17,6 +17,7 @@ inherited cxVirtualTreeListDemoUnitForm: TcxVirtualTreeListDemoUnitForm
       Top = 41
       Width = 1002
       Height = 421
+      BorderStyle = cxcbsNone
       Bands = <
         item
         end>
@@ -97,14 +98,13 @@ inherited cxVirtualTreeListDemoUnitForm: TcxVirtualTreeListDemoUnitForm
       ShowBorder = False
       Index = 0
     end
-    object dxLayoutItem1: TdxLayoutItem
+    object liTreeList: TdxLayoutItem
       Parent = lgMainGroup
       AlignHorz = ahClient
       AlignVert = avClient
       Control = cxVirtualTreeList
       ControlOptions.OriginalHeight = 245
       ControlOptions.OriginalWidth = 250
-      ControlOptions.ShowBorder = False
       Index = 1
     end
     object dxLayoutItem2: TdxLayoutItem

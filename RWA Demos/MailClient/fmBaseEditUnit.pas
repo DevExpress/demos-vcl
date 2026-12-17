@@ -30,7 +30,6 @@ type
     tbFont: TdxBar;
     cmbFontName: TcxBarEditItem;
     cmbFontSize: TcxBarEditItem;
-    cxSmallImages: TcxImageList;
     bFontColor: TdxRibbonColorGalleryItem;
     rgiFontColor: TdxRibbonGalleryItem;
     rgiColorTheme: TdxRibbonGalleryItem;
@@ -46,7 +45,6 @@ type
     bFind: TdxBarLargeButton;
     bReplace: TdxBarLargeButton;
     rgiItemSymbol: TdxRibbonGalleryItem;
-    cxLargeImages: TcxImageList;
     FindDialog: TFindDialog;
     ReplaceDialog: TReplaceDialog;
     dxBarStatic1: TdxBarStatic;
@@ -173,11 +171,13 @@ end;
 
 procedure TfmBaseEdit.AssignFontColorGlyph;
 begin
+  bFontColor.Glyph.Clear;
   DrawHelpedFontColor(ScaleFactor, bFontColor.Glyph, bFontColor.Color);
 end;
 
 procedure TfmBaseEdit.AssignHighlightingGlyph;
 begin
+  bHighlighting.Glyph.Clear;
   DrawHelpedHighlightColor(ScaleFactor, bHighlighting.Glyph, bHighlighting.Color);
 end;
 
@@ -215,6 +215,8 @@ procedure TfmBaseEdit.ScaleFactorChanged(M, D: Integer);
 begin
   inherited ScaleFactorChanged(M, D);
   PopulateSymbolGallery(dxBarManager1, rgiItemSymbol);
+  AssignFontColorGlyph;
+  AssignHighlightingGlyph;
 end;
 
 procedure TfmBaseEdit.SetEditor(AValue: TcxDBRichEdit);

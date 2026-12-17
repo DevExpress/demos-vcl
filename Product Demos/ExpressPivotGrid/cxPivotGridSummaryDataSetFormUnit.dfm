@@ -78,6 +78,7 @@ inherited frmSummaryDataSet: TfrmSummaryDataSet
       Top = 346
       Width = 640
       Height = 221
+      BorderStyle = cxcbsNone
       TabOrder = 1
       RootLevelOptions.DetailTabsPosition = dtpTop
       OnActiveTabChanged = GridActiveTabChanged
@@ -86,20 +87,10 @@ inherited frmSummaryDataSet: TfrmSummaryDataSet
         DiagramPie.Active = True
       end
       object SummaryTableView: TcxGridDBTableView
-        Navigator.Buttons.CustomButtons = <>
-        ScrollbarAnnotations.CustomAnnotations = <>
         DataController.DataSource = PivotGridSummaryDataSource
-        DataController.Summary.DefaultGroupSummaryItems = <>
-        DataController.Summary.FooterSummaryItems = <>
-        DataController.Summary.SummaryGroups = <>
       end
       object DrillDownTableView: TcxGridDBTableView
-        Navigator.Buttons.CustomButtons = <>
-        ScrollbarAnnotations.CustomAnnotations = <>
         DataController.DataSource = PivotGridDrillDownDataSource
-        DataController.Summary.DefaultGroupSummaryItems = <>
-        DataController.Summary.FooterSummaryItems = <>
-        DataController.Summary.SummaryGroups = <>
       end
       object SummaryTableLevel: TcxGridLevel
         Caption = 'SummaryTable'
@@ -129,10 +120,10 @@ inherited frmSummaryDataSet: TfrmSummaryDataSet
         'a data set component bound to different ExpressQuantumGrid views' +
         '.'
     end
-    inherited dxLayoutItem1: TdxLayoutItem
+    inherited liPivotGrid: TdxLayoutItem
       AlignVert = avTop
     end
-    object dxLayoutItem2: TdxLayoutItem
+    object liSummaryGrid: TdxLayoutItem
       Parent = lgMainGroup
       AlignHorz = ahClient
       AlignVert = avClient
@@ -141,7 +132,6 @@ inherited frmSummaryDataSet: TfrmSummaryDataSet
       Control = Grid
       ControlOptions.OriginalHeight = 200
       ControlOptions.OriginalWidth = 250
-      ControlOptions.ShowBorder = False
       Index = 2
     end
     object dxLayoutSplitterItem2: TdxLayoutSplitterItem

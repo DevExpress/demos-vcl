@@ -11,11 +11,11 @@ uses
 
 type
   TFrame1 = class(TFrame)
-    cxGroupBox5: TcxGroupBox;
-    cxGroupBox1: TcxGroupBox;
+    grpCalendar: TcxGroupBox;
+    grpToday: TcxGroupBox;
     btnToday: TcxButton;
     dnScheduler: TcxDateNavigator;
-    cxButton1: TcxButton;
+    btnClose: TcxButton;
   private
     { Private declarations }
   public

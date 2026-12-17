@@ -5,10 +5,7 @@ unit dxDemosDB;
 interface
 
 uses
-{$IFDEF DELPHI16}
-  System.UITypes,
-{$ENDIF}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Controls, Vcl.Forms,
+  System.UITypes, Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Controls, Vcl.Forms,
   Data.DB, Datasnap.DBClient, Datasnap.Provider, cxControls, cxClasses, MidasLib;
 
 const
@@ -187,9 +184,6 @@ type
 
 implementation
 
-type
-  IdxProviderSupport = {$IFDEF DELPHI17}IProviderSupportNG{$ELSE}IProviderSupport{$ENDIF};
-
 { TdxDataSetLinkInfo }
 
 constructor TdxDataSetLinkInfo.Create(AController: TdxDemosDataSetsController; ASource: TDataSet);
@@ -210,7 +204,7 @@ begin
     DSProv.Free;
   end;
   //
-  Dest.FTableName := IdxProviderSupport(Source).PSGetTableName;
+  Dest.FTableName := IProviderSupportNG(Source).PSGetTableName;
   if Dest.FTableName  = '' then
     Dest.FTableName := Source.Name;
 end;

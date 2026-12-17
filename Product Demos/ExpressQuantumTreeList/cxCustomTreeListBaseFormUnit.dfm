@@ -21,6 +21,7 @@ object cxCustomTreeListDemoUnitForm: TcxCustomTreeListDemoUnitForm
     Align = alClient
     TabOrder = 0
     LayoutLookAndFeel = dxMainCxLookAndFeel1
+    RoundedMode = bTrue
     object lcMainGroup_Root: TdxLayoutGroup
       AlignHorz = ahClient
       AlignVert = avClient

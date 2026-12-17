@@ -6,17 +6,17 @@ inherited frmVerticalGridRTTI: TfrmVerticalGridRTTI
       Top = 41
       Width = 296
       Height = 216
+      BorderStyle = cxcbsNone
       OptionsView.RowHeaderWidth = 107
       TabOrder = 1
       Version = 1
     end
-    object pnlControls: TPanel [1]
+    object pnlControls: TdxPanel [1]
       Left = 322
       Top = 41
       Width = 109
       Height = 216
-      BevelOuter = bvNone
-      Color = 16053234
+      Frame.Visible = False
       ParentBackground = False
       TabOrder = 2
       OnAlignInsertBefore = pnlControlsAlignInsertBefore
@@ -85,14 +85,13 @@ inherited frmVerticalGridRTTI: TfrmVerticalGridRTTI
     inherited dxLayoutAutoCreatedGroup1: TdxLayoutAutoCreatedGroup
       Index = 2
     end
-    object dxLayoutItem4: TdxLayoutItem
+    object liContent: TdxLayoutItem
       Parent = dxLayoutGroup2
       AlignHorz = ahClient
       AlignVert = avClient
       Control = Inspector
       ControlOptions.OriginalHeight = 630
       ControlOptions.OriginalWidth = 150
-      ControlOptions.ShowBorder = False
       Index = 0
     end
     object dxLayoutSplitterItem1: TdxLayoutSplitterItem
@@ -114,7 +113,6 @@ inherited frmVerticalGridRTTI: TfrmVerticalGridRTTI
       ControlOptions.AutoColor = True
       ControlOptions.OriginalHeight = 634
       ControlOptions.OriginalWidth = 185
-      ControlOptions.ShowBorder = False
       Index = 2
     end
     object dxLayoutGroup1: TdxLayoutGroup
